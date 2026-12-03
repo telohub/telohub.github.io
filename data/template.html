@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<!-- Documento Vivo — motor v1.1.0 — template.html -->
+<html lang="__IDIOMA__">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -141,7 +142,15 @@
 
   .eco-wrap{display:flex; justify-content:center; padding:.6rem 0 .4rem;}
   .eco-ring{border:1px solid var(--border); border-radius:50%; display:flex; align-items:center; justify-content:center; position:relative; flex:0 0 auto;}
-  .eco-chip{position:absolute; top:-11px; left:50%; transform:translateX(-50%); background:var(--surface); border:1px solid var(--border); border-radius:999px; font-size:.64rem; font-weight:600; padding:.12rem .5rem; white-space:nowrap; color:var(--ink-soft); font-family:inherit; cursor:pointer;}
+  .eco-label{position:absolute; top:-11px; left:50%; transform:translateX(-50%); display:flex; align-items:center; gap:2px;}
+  /* controles de estrutura no diagrama (administração, modo de edição) */
+  .eco-label .eco-rm, .node-card .node-rm{background:var(--surface); border:1px solid var(--border); border-radius:50%; width:1.35rem; height:1.35rem; padding:0; margin:0; opacity:1; color:var(--ink-soft); line-height:1;}
+  .eco-label .eco-rm:hover, .node-card .node-rm:hover{border-color:var(--danger); color:var(--danger);}
+  .eco-add{text-align:center; margin:.2rem 0 .4rem;}
+  .node-card{position:relative;}
+  .node-card .node-rm{position:absolute; top:-.55rem; right:-.55rem; box-shadow:var(--shadow-sm);}
+  .node-add{align-self:center;}
+  .eco-chip{background:var(--surface); border:1px solid var(--border); border-radius:999px; font-size:.64rem; font-weight:600; padding:.12rem .5rem; white-space:nowrap; color:var(--ink-soft); font-family:inherit; cursor:pointer;}
   .eco-chip:hover{border-color:var(--primary); color:var(--primary);}
   .eco-core{background:var(--primary); color:var(--primary-ink); border-radius:50%; width:88%; height:88%; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:.82rem; text-align:center; padding:.5rem;}
   .eco-note{text-align:center; font-size:.76rem; color:var(--ink-faint); margin:0 0 1.6rem;}
@@ -150,7 +159,7 @@
 
   .node-card{flex:0 0 auto; width:172px;}
   .node-card button.node{
-    all:unset; display:block; width:100%; background:var(--surface); border:1px solid var(--border);
+    all:unset; box-sizing:border-box; display:block; width:100%; background:var(--surface); border:1px solid var(--border);
     border-top:3px solid var(--lc); border-radius:10px; padding:.7rem .75rem; cursor:pointer;
     box-shadow:var(--shadow-sm); transition:box-shadow .15s ease, transform .15s ease;
   }
@@ -165,6 +174,24 @@
   .node-name{font-size:.83rem; font-weight:600; line-height:1.28; margin-top:.2rem;}
 
   /* ---------- drawer (detalhe de elo/bloco) & backdrop ---------- */
+  .modal{position:fixed; inset:0; z-index:100; background:rgba(10,10,16,.55); display:flex; align-items:center; justify-content:center; padding:16px;}
+  .modal[hidden]{display:none;}
+  .modal-card{background:var(--surface); color:var(--ink); border-radius:14px; box-shadow:var(--shadow-lg); max-width:560px; width:100%; max-height:calc(100vh - 32px); overflow:auto; padding:1.5rem 1.6rem 1.3rem;}
+  .modal-card h2{font-size:1.2rem; margin:0 0 .8rem;}
+  .modal-card p{margin:0 0 .75rem; line-height:1.55; color:var(--ink-soft);}
+  .modal-links{margin:.2rem 0 1rem; padding:0; list-style:none;}
+  .modal-links li{margin:.3rem 0;}
+  .modal-links a{color:var(--primary); font-weight:600;}
+  .modal-acoes{display:flex; flex-wrap:wrap; gap:.6rem; justify-content:flex-end; margin-top:1rem;}
+  .modal-acoes .btn{width:auto;}
+  #sobre-btn{display:block; margin:0 0 .5rem;}
+  #sobre-btn[hidden]{display:none;}
+  #versao{margin:.5rem 0 0; font-size:.75rem; color:var(--ink-faint); text-align:center;}
+  #versao[hidden]{display:none;}
+  #idiomas{display:flex; flex-wrap:wrap; justify-content:center; gap:.15rem .6rem; margin-top:.35rem;}
+  #idiomas[hidden]{display:none;}
+  #idiomas .link-btn{font-size:.75rem;}
+  #idiomas .link-btn[aria-current="true"]{color:var(--ink); font-weight:600;}
   #backdrop{position:fixed; inset:0; background:rgba(10,10,16,.4); opacity:0; pointer-events:none; transition:opacity .16s ease; z-index:39;}
   body.panel-open #backdrop{opacity:1; pointer-events:auto;}
 
@@ -306,6 +333,8 @@
 <body>
 
 <div id="backdrop"></div>
+<!-- aviso modal: apresentação na primeira visita e aviso de versão diferente (abrirModal) -->
+<div id="modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-titulo" hidden><div class="modal-card" id="modal-card"></div></div>
 
 <div id="app-shell">
   <aside id="sidebar">
@@ -314,7 +343,10 @@
     <div class="sidebar-bottom">
       <div id="save-status" class="save-status"></div>
       <div id="edit-extra" class="edit-extra"></div>
-      <button type="button" id="edit-toggle" class="btn btn-block">✎ Editar conteúdo</button>
+      <button type="button" id="sobre-btn" class="link-btn" hidden></button>
+      <button type="button" id="edit-toggle" class="btn btn-block"></button>
+      <p id="versao" hidden></p>
+      <nav id="idiomas" hidden></nav>
       <input type="file" id="import-file" accept="application/json,.json" hidden>
       <input type="file" id="proposta-file" accept="application/json,.json" hidden>
     </div>
@@ -322,7 +354,7 @@
 
   <div id="main-area">
     <div id="mobile-topbar">
-      <button type="button" class="hamburger" id="hamburger" aria-label="Abrir menu">☰</button>
+      <button type="button" class="hamburger" id="hamburger">☰</button>
       <span class="mt-title" id="mt-title"></span>
     </div>
     <!-- as seções (section.view) são geradas por buildChrome() a partir de modelo.vistas -->
@@ -335,7 +367,7 @@
       <span class="tag" id="drawer-tag"></span>
       <h3 class="drawer-title"><span class="text" id="drawer-name" data-path=""></span></h3>
     </div>
-    <button type="button" class="drawer-close" id="drawer-close" aria-label="Fechar">✕</button>
+    <button type="button" class="drawer-close" id="drawer-close">✕</button>
   </div>
   <div class="drawer-body" id="drawer-body"></div>
   <div class="drawer-foot" id="drawer-foot"></div>
@@ -345,22 +377,80 @@
 "use strict";
 
 /* ---------- dados iniciais (semente) ---------- */
-const SEED = __SEED_JSON__;
-// Hash do conteúdo deste build (ver build.py) -- não é o "atualizado em" de
-// meta.json (editorial, muda a cada salvamento local); esta marca é sobre QUAL
-// conteúdo publicado é este arquivo, e só muda quando o conteúdo de verdade
-// muda. init() usa isto pra saber se uma cópia salva no navegador (local ou
-// na capacidade db) já ficou desatualizada em relação a uma versão mais nova
+// Uma variante por idioma do documento (documento.xml e, se houver,
+// documento.<idioma>.xml; ver build.py), a primeira é a principal. Cada uma traz
+// a sua semente e a sua versão: o hash do conteúdo daquele idioma -- não é o
+// "atualizado em" de meta (editorial, muda a cada salvamento local); esta marca
+// é sobre QUAL conteúdo publicado é este arquivo, e só muda quando o conteúdo de
+// verdade muda. init() usa isto pra saber se uma cópia salva no navegador (local
+// ou na capacidade db) já ficou desatualizada em relação a uma versão mais nova
 // deste site -- sem isso, uma edição local antiga (mesmo que só acidental)
 // blindava esse navegador contra qualquer atualização de conteúdo publicada
 // depois, pra sempre, até alguém lembrar de clicar em "Restaurar".
-const SEED_VERSION = "__SEED_VERSION__";
+const VARIANTES = __VARIANTES__;
+// O idioma é escolhido uma vez, ao abrir a página: ?lang=… no endereço, senão
+// a última escolha neste navegador, senão o idioma do navegador, senão o
+// principal. Trocar de idioma recarrega a página (ver trocarIdioma).
+const IDIOMA_KEY = VARIANTES[0].semente.meta.slug + ":idioma";
+function escolherVariante() {
+  const achar = c => c && (VARIANTES.find(v => v.idioma.toLowerCase() === c.toLowerCase()) ||
+    VARIANTES.find(v => v.idioma.split("-")[0].toLowerCase() === c.split("-")[0].toLowerCase()));
+  let pedido = null, salvo = null;
+  try { pedido = new URLSearchParams(location.search).get("lang"); } catch (e) { /* sem endereço legível */ }
+  try { salvo = localStorage.getItem(IDIOMA_KEY); } catch (e) { /* sem armazenamento */ }
+  if (achar(pedido)) { try { localStorage.setItem(IDIOMA_KEY, achar(pedido).idioma); } catch (e) { /* idem */ } return achar(pedido); }
+  for (const c of [salvo, ...(navigator.languages || [navigator.language])]) if (achar(c)) return achar(c);
+  return VARIANTES[0];
+}
+const VARIANTE = escolherVariante();
+const PRINCIPAL = VARIANTE === VARIANTES[0];
+const SEED = VARIANTE.semente;
+const SEED_VERSION = VARIANTE.versao;
+// Nos arquivos exportados e no armazenamento, as traduções levam o idioma
+// (documento.fr.xml, <slug>.fr.json, <slug>:content/main-fr); o principal, não.
+const SUFIXO = PRINCIPAL ? "" : "." + VARIANTE.idioma;
 // true só no build de administração (build.py --admin): oferece Importar e a
 // edição estrutural (painel "Estrutura do documento" e "Estrutura do bloco").
 // O publicado edita textos/conteúdo e exporta. É interface, não segurança: tudo
 // roda no navegador de quem abre a página.
 const ADMIN = __ADMIN__;
+// Tabelas de conversão JSON <-> XML do build.py (XML_LISTAS, XML_BOOLS, XML_MAPAS, DOMAINS), para exportar documento.xml
+const XML_TABELAS = __XML_TABELAS__;
 function cloneSeed() { return JSON.parse(JSON.stringify(SEED)); }
+// Textos da interface (o que o visitante lê fora do conteúdo): os padrões do
+// motor (INTERFACE_PADRAO no build.py), trocados um a um pelos do documento
+// (meta.interface). Como o slug, vêm sempre da semente, nunca de um arquivo.
+// {nome} no texto é trocado por valores[nome].
+const INTERFACE_PADRAO = __INTERFACE_PADRAO__;
+const IDIOMA = SEED.meta.idioma || document.documentElement.lang;
+function ui(chave, valores) {
+  const s = (SEED.meta.interface && SEED.meta.interface[chave]) || INTERFACE_PADRAO[chave];
+  return valores ? s.replace(/\{(\w+)\}/g, (m, n) => (n in valores ? String(valores[n]) : m)) : s;
+}
+// Os textos fixos da casca (o resto é escrito por quem constrói cada parte).
+function aplicarInterface() {
+  document.getElementById("sobre-btn").textContent = ui("sobre");
+  document.getElementById("edit-toggle").textContent = ui("editar");
+  document.getElementById("hamburger").setAttribute("aria-label", ui("abrirMenu"));
+  document.getElementById("drawer-close").setAttribute("aria-label", ui("fechar"));
+  document.documentElement.lang = IDIOMA;
+  const nav = document.getElementById("idiomas");
+  nav.hidden = VARIANTES.length < 2;
+  nav.setAttribute("aria-label", ui("idiomas"));
+  nav.replaceChildren(...VARIANTES.map(v => el("button", { type: "button", class: "link-btn", lang: v.idioma,
+    "data-idioma": v.idioma, "aria-current": v === VARIANTE ? "true" : null }, v.nome)));
+}
+// Trocar de idioma: a escolha fica neste navegador e no endereço (para ser
+// compartilhada), e a página abre de novo no outro idioma. A edição pendente
+// do idioma atual é salva antes.
+function trocarIdioma(idioma) {
+  if (idioma === VARIANTE.idioma) return;
+  try { localStorage.setItem(IDIOMA_KEY, idioma); } catch (e) { /* sem armazenamento: vale o endereço */ }
+  flushPendingSave();
+  const u = new URL(location.href);
+  u.searchParams.set("lang", idioma);
+  location.href = u.href;
+}
 
 /* ---------- estado ---------- */
 let state = cloneSeed();
@@ -447,18 +537,18 @@ function el(tag, attrs, children) {
 // ~30 pontos que chamam editableSpan(), em vez de escrever um aria-label à mão
 // em cada campo editável do site.
 const FIELD_LABELS = {
-  esfera: "Esfera", titulo: "Título", resumo: "Resumo", fonte: "Fonte (link da norma)",
-  elos: "Elos (ids separados por vírgula)", nome: "Nome", itens: "Item",
+  esfera: "campoEsfera", titulo: "campoTitulo", resumo: "campoResumo", fonte: "campoFonte",
+  elos: "campoElos", nome: "campoNome", itens: "campoItem",
 };
 function pathToLabel(path) {
   const parts = path.split(".");
   const last = parts[parts.length - 1];
-  let human = FIELD_LABELS[last] || last;
+  let human = FIELD_LABELS[last] ? ui(FIELD_LABELS[last]) : last;
   // Campos de uma norma levam o nome das colunas da vista de normas (que é
   // dado do documento); o sufixo explicativo de "elos" é texto do editor.
   const nv = parts[0] === "normas" ? vistaDoTipo("normas") : null;
-  if (nv && nv.colunas[last]) human = last === "elos" ? nv.colunas.elos + " (ids separados por vírgula)" : nv.colunas[last];
-  return (parts.length >= 3 && /^\d+$/.test(parts[1])) ? `${human} (${parts[0]}, item ${Number(parts[1]) + 1})` : human;
+  if (nv && nv.colunas[last]) human = last === "elos" ? ui("campoElosSufixo", { coluna: nv.colunas.elos }) : nv.colunas[last];
+  return (parts.length >= 3 && /^\d+$/.test(parts[1])) ? ui("campoPosicao", { campo: human, lista: parts[0], n: Number(parts[1]) + 1 }) : human;
 }
 function editableSpan(cls, path, text, extraAttrs) {
   const attrs = Object.assign({ class: cls, "data-path": path, contenteditable: editing ? "true" : null }, extraAttrs || {});
@@ -497,7 +587,7 @@ function siglaNode(token) {
   card.appendChild(el("b", {}, token));
   card.appendChild(document.createTextNode(" — " + info.expansao));
   const href = safeHref(info.url);
-  if (href) card.appendChild(el("a", { href, target: "_blank", rel: "noopener" }, "Site institucional ↗"));
+  if (href) card.appendChild(el("a", { href, target: "_blank", rel: "noopener" }, ui("siteInstitucional")));
   const tipId = "sigla-tip-" + (++siglaIdSeq);
   const tip = el("span", { class: "sigla-tip", id: tipId, role: "tooltip" }, card);
   // <span>, não <button>: um <button> com um <a> dentro é inválido no modelo de
@@ -540,7 +630,9 @@ function buildEcosystem() {
   sistemas.forEach((s, i) => {
     const size = Math.round(outer - i * step);
     const ring = el("div", { class: "eco-ring", style: `width:${size}px;height:${size}px;` });
-    ring.appendChild(el("button", { type: "button", class: "eco-chip", "data-sistema": s.id, title: state.modelo.ecossistema.dicaChip }, s.nome));
+    const rotulo = el("span", { class: "eco-label" }, el("button", { type: "button", class: "eco-chip", "data-sistema": s.id, title: state.modelo.ecossistema.dicaChip }, s.nome));
+    if (editandoEstrutura()) rotulo.appendChild(el("button", { type: "button", class: "rm eco-rm", "data-sistema-rm": s.id, "aria-label": `Remover o anel "${s.nome}"`, title: "remover anel" }, "×"));
+    ring.appendChild(rotulo);
     if (parent) parent.appendChild(ring); else root = ring;
     parent = ring;
   });
@@ -549,6 +641,7 @@ function buildEcosystem() {
   const note = el("p", { class: "eco-note" }, wrapSiglas(state.modelo.ecossistema.nota));
   const box = el("div", {});
   box.appendChild(wrap);
+  if (editandoEstrutura()) box.appendChild(el("p", { class: "eco-add" }, el("button", { type: "button", class: "add-item", "data-sistema-add": "1" }, "+ anel (sistema de contexto)")));
   box.appendChild(note);
   return box;
 }
@@ -574,6 +667,7 @@ function buildLane(g) {
   items.forEach(({ b, i }, idx) => {
     track.appendChild(buildNodeCard(b, i, g.sequencial ? idx + 1 : null, g.sequencial && idx < items.length - 1));
   });
+  if (editandoEstrutura()) track.appendChild(el("button", { type: "button", class: "add-item node-add", "data-bloco-add": g.id, "aria-label": `Adicionar bloco em "${g.nome}"` }, "+ bloco"));
   lane.appendChild(track);
   return lane;
 }
@@ -588,8 +682,11 @@ function buildNodeCard(b, i, num, showNext) {
   }
   btn.appendChild(el("div", { class: "node-name" }, b.nome));
   wrapEl.appendChild(btn);
+  if (editandoEstrutura()) wrapEl.appendChild(el("button", { type: "button", class: "rm node-rm", "data-bloco-rm": String(i), "aria-label": `Remover o bloco "${b.nome}"`, title: "remover bloco" }, "×"));
   return wrapEl;
 }
+// Incluir/remover blocos e anéis direto no diagrama: só na administração, no modo de edição.
+function editandoEstrutura() { return ADMIN && editing; }
 function updateNodeCardLabel(i) {
   const b = state.blocos[i];
   document.querySelectorAll('[data-open-bloco="' + i + '"] .node-name').forEach(n => { n.textContent = b.nome; });
@@ -613,10 +710,10 @@ function buildEditableList(itens, path) {
   itens.forEach((txt, i) => {
     const li = el("li", { class: "row" });
     li.appendChild(editableSpan("text", `${path}.${i}`, txt));
-    if (editing) li.appendChild(el("button", { class: "rm", type: "button", "data-remove-path": `${path}.${i}`, "aria-label": "remover item" }, "×"));
+    if (editing) li.appendChild(el("button", { class: "rm", type: "button", "data-remove-path": `${path}.${i}`, "aria-label": ui("removerItem") }, "×"));
     ul.appendChild(li);
   });
-  if (editing) ul.appendChild(el("li", { class: "row add-row" }, el("button", { class: "add-item", type: "button", "data-add-path": path }, "+ adicionar")));
+  if (editing) ul.appendChild(el("li", { class: "row add-row" }, el("button", { class: "add-item", type: "button", "data-add-path": path }, ui("adicionarItem"))));
   return ul;
 }
 function catTagInfo(grupo) {
@@ -639,7 +736,7 @@ function renderBlocoDrawerContent() {
   const nameEl = document.getElementById("drawer-name");
   nameEl.textContent = b.nome;
   nameEl.setAttribute("data-path", `blocos.${openBlocoIndex}.nome`);
-  if (editing) { nameEl.setAttribute("contenteditable", "true"); nameEl.setAttribute("aria-label", "Nome"); }
+  if (editing) { nameEl.setAttribute("contenteditable", "true"); nameEl.setAttribute("aria-label", ui("campoNome")); }
   else { nameEl.removeAttribute("contenteditable"); nameEl.removeAttribute("aria-label"); }
 
   const body = document.getElementById("drawer-body");
@@ -673,7 +770,7 @@ function renderBlocoDrawerContent() {
 function renderSistemaDrawerContent() {
   const sis = state.modelo.sistemas.find(s => s.id === openSistemaId);
   const tag = document.getElementById("drawer-tag");
-  tag.textContent = "Sistema de contexto"; tag.style.background = "var(--surface-2)"; tag.style.color = "var(--ink-soft)";
+  tag.textContent = ui("sistemaContexto"); tag.style.background = "var(--surface-2)"; tag.style.color = "var(--ink-soft)";
 
   const nameEl = document.getElementById("drawer-name");
   nameEl.textContent = sis.nome;
@@ -684,7 +781,7 @@ function renderSistemaDrawerContent() {
   body.replaceChildren();
   body.appendChild(el("p", { class: "drawer-lede" }, wrapSiglas(sis.desc)));
   const matches = sistemaMatches(sis.id);
-  const label = el("span", { class: "panel-label" }, matches.length ? "Itens relacionados neste projeto" : "Nenhum item mapeado");
+  const label = el("span", { class: "panel-label" }, matches.length ? ui("itensRelacionados") : ui("nenhumItem"));
   body.appendChild(label);
   if (matches.length) {
     const ul = el("ul", { class: "itemlist" });
@@ -771,20 +868,43 @@ function blocoEstrutura(i) {
       el("input", { type: "checkbox", "data-est-campo": `${base}.sistemas`, "data-est-membro": s.id, checked: (b.sistemas || []).includes(s.id) }), " " + s.nome])),
   ]);
 }
+// Remove o bloco i (pelo drawer do bloco ou pelo × do cartão no diagrama).
+function removerBloco(i) {
+  const b = state.blocos[i];
+  // um bloco que é elo sai junto com o seu elo — desde que nada mais use esse elo
+  const elo = eloDef(b.id);
+  const comElo = !!(elo && elo.tipo === "bloco");
+  const uso = comElo ? usoDoItem("modelo.elos", elo) : "";
+  if (uso) { setStatus(`Não foi possível remover o bloco "${b.nome}" — o elo ${elo.abrev} do modelo ${uso.startsWith("é ") ? uso : "está " + uso}.`); return; }
+  if (!confirm(`Remover o bloco "${b.nome}" e todo o seu conteúdo?` + (comElo ? ` O elo ${elo.abrev} sai junto.` : ""))) return;
+  const aberto = openBlocoIndex;
+  openBlocoIndex = null; // os índices mudam: o renderAll do portão não pode redesenhar um bloco pelo índice antigo
+  if (tentarEstado(c => { c.blocos.splice(i, 1); if (comElo) c.modelo.elos = c.modelo.elos.filter(e => e.id !== b.id); })) {
+    if (aberto != null) closeDrawer();
+    setStatus(`Bloco "${b.nome}" removido.`);
+  } else { openBlocoIndex = aberto; setStatus("Alteração recusada: o resultado não seria um documento válido."); }
+}
+// Anéis do ecossistema (sistemas de contexto), pelo diagrama.
+function adicionarSistema() {
+  const n = state.modelo.sistemas.length;
+  if (!tentarEstado(c => c.modelo.sistemas.push(novoSistema(c.modelo)))) { setStatus("Alteração recusada: o resultado não seria um documento válido."); return; }
+  openEstrutura(); // o nome e a descrição do anel novo se editam no painel Estrutura
+  focusLater(`[data-path="modelo.sistemas.${n}.nome"]`);
+}
+function removerSistema(id) {
+  const s = state.modelo.sistemas.find(x => x.id === id);
+  if (state.modelo.sistemas.length === 1) { setStatus("Não foi possível remover: o ecossistema precisa de ao menos um anel."); return; }
+  const usam = state.blocos.filter(b => (b.sistemas || []).includes(id)).length;
+  if (!confirm(`Remover o anel "${s.nome}"?` + (usam ? ` Ele será desmarcado de ${usam} bloco${usam === 1 ? "" : "s"}.` : ""))) return;
+  const ok = tentarEstado(c => {
+    c.modelo.sistemas = c.modelo.sistemas.filter(x => x.id !== id);
+    c.blocos.forEach(b => { if (b.sistemas) b.sistemas = b.sistemas.filter(x => x !== id); });
+  });
+  setStatus(ok ? `Anel "${s.nome}" removido.` : "Alteração recusada: o resultado não seria um documento válido.");
+}
 function blocoOp(op) {
-  const i = openBlocoIndex, b = state.blocos[i];
-  if (op === "rm") {
-    // um bloco que é elo sai junto com o seu elo — desde que nada mais use esse elo
-    const elo = eloDef(b.id);
-    const comElo = !!(elo && elo.tipo === "bloco");
-    const uso = comElo ? usoDoItem("modelo.elos", elo) : "";
-    if (uso) { setStatus(`Não foi possível remover o bloco "${b.nome}" — o elo ${elo.abrev} do modelo ${uso.startsWith("é ") ? uso : "está " + uso}.`); return; }
-    if (!confirm(`Remover o bloco "${b.nome}" e todo o seu conteúdo?` + (comElo ? ` O elo ${elo.abrev} sai junto.` : ""))) return;
-    openBlocoIndex = null; // o renderAll do portão não pode redesenhar um bloco que deixou de existir
-    if (tentarEstado(c => { c.blocos.splice(i, 1); if (comElo) c.modelo.elos = c.modelo.elos.filter(e => e.id !== b.id); })) closeDrawer();
-    else { openBlocoIndex = i; setStatus("Alteração recusada: o resultado não seria um documento válido."); }
-    return;
-  }
+  const i = openBlocoIndex;
+  if (op === "rm") { removerBloco(i); return; }
   const mesmos = irmaos(i), pos = mesmos.indexOf(i);
   const j = mesmos[op === "up" ? pos - 1 : pos + 1];
   if (!tentarEstado(c => { [c.blocos[i], c.blocos[j]] = [c.blocos[j], c.blocos[i]]; })) { setStatus("Alteração recusada: o resultado não seria um documento válido."); return; }
@@ -1076,7 +1196,7 @@ function buildNormaRow(n, i, rot) {
   if (n.status === "conferir") { tdTit.appendChild(document.createTextNode(" ")); tdTit.appendChild(el("span", { class: "badge" }, rot.aConferir)); }
   if (editing) {
     const fdiv = el("div", { class: "fonte-edit" });
-    fdiv.appendChild(el("span", { class: "fonte-label" }, "fonte "));
+    fdiv.appendChild(el("span", { class: "fonte-label" }, ui("fonte") + " "));
     fdiv.appendChild(editableSpan("text fonte-url", `normas.${i}.fonte`, n.fonte || ""));
     tdTit.appendChild(fdiv);
   }
@@ -1089,7 +1209,7 @@ function buildNormaRow(n, i, rot) {
     lbl.appendChild(el("input", { type: "checkbox", "data-bool-path": `normas.${i}.status`, checked: n.status === "conferir" ? true : null }));
     lbl.appendChild(document.createTextNode(rot.aConferir));
     tdAct.appendChild(lbl);
-    tdAct.appendChild(el("button", { class: "rm", type: "button", "data-remove-path": `normas.${i}`, "aria-label": "remover norma" }, "×"));
+    tdAct.appendChild(el("button", { class: "rm", type: "button", "data-remove-path": `normas.${i}`, "aria-label": ui("removerNorma") }, "×"));
     tr.appendChild(tdAct);
   }
   return tr;
@@ -1111,7 +1231,7 @@ function renderNormas(v) {
   const order = v.ordemEsferas;
   const esferas = [...new Set(state.normas.map(n => n.esfera))].sort((a, b) => {
     const ia = order.indexOf(a), ib = order.indexOf(b);
-    return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib) || a.localeCompare(b, "pt");
+    return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib) || a.localeCompare(b, IDIOMA);
   });
   esferas.forEach(es => pillsEl.appendChild(el("button", { class: "pill" + (filters.esfera === es ? " active" : ""), type: "button", "data-filter-esfera": es }, es)));
   if (filters.elo) pillsEl.appendChild(el("button", { class: "pill active", type: "button", id: "clear-elo-filter" }, rot.filtroElo + ": " + eloLabel(filters.elo) + "  ×"));
@@ -1149,6 +1269,7 @@ function renderLista(v) {
 const VIEW_RENDERERS = { diagrama: renderDiagrama, normas: renderNormas, cartoes: renderCartoes, lista: renderLista };
 function renderAll() {
   buildChrome();
+  atualizarSobre(); // importar/restaurar/adotar podem trazer ou tirar a apresentação
   const atual = vistaDef(currentView);
   VIEW_RENDERERS[atual.tipo](atual);
   fillIntro(atual); // siglas podem ter mudado (importar/restaurar) sem a casca mudar
@@ -1364,6 +1485,9 @@ document.addEventListener("click", e => {
   // retorna -- os handlers abaixo continuam processando o mesmo clique normalmente.
   if (openSiglaBtn && !openSiglaBtn.contains(e.target)) closeSiglaTip(openSiglaBtn);
 
+  const idiomaBtn = e.target.closest("[data-idioma]");
+  if (idiomaBtn) { trocarIdioma(idiomaBtn.getAttribute("data-idioma")); return; }
+
   // Em toque, a sigla não conta com hover: um toque alterna a dica (abre/fecha).
   // Decide pelo touchSiglaWasOpen (a foto tirada no touchstart), não pelo
   // estado atual -- a esta altura o mousedown já pode ter disparado um
@@ -1389,6 +1513,7 @@ document.addEventListener("click", e => {
   const editToggle = e.target.closest("#edit-toggle");
   if (editToggle) { setEditing(!editing); return; }
   if (e.target.closest("#estrutura-btn")) { openEstrutura(); return; }
+  if (e.target.closest("#sobre-btn")) { mostrarApresentacao(); return; }
   const estOp = e.target.closest("[data-est-op]");
   if (estOp) { estruturaOp(estOp); return; }
   const blOp = e.target.closest("[data-bloco-op]");
@@ -1397,6 +1522,13 @@ document.addEventListener("click", e => {
   if (blAdd) { blocoAdd(blAdd.getAttribute("data-bloco-add")); return; }
   const exportBtn = e.target.closest("#export-btn");
   if (exportBtn) { doExport(); return; }
+  if (e.target.closest("#xml-btn")) { exportarXml(false); return; }
+  if (e.target.closest("#template-btn")) { exportarXml(true); return; }
+  const blRm = e.target.closest("[data-bloco-rm]");
+  if (blRm) { removerBloco(Number(blRm.getAttribute("data-bloco-rm"))); return; }
+  if (e.target.closest("[data-sistema-add]")) { adicionarSistema(); return; }
+  const sisRm = e.target.closest("[data-sistema-rm]");
+  if (sisRm) { removerSistema(sisRm.getAttribute("data-sistema-rm")); return; }
   const importBtn = e.target.closest("#import-btn");
   if (importBtn) { document.getElementById("import-file").click(); return; }
   if (e.target.closest("#proposta-btn")) { document.getElementById("proposta-file").click(); return; }
@@ -1456,38 +1588,88 @@ function setEditing(v) {
   updateEditControls();
 }
 function updateEditControls() {
-  document.getElementById("edit-toggle").textContent = editing ? "✓ Concluir edição" : "✎ Editar conteúdo";
+  document.getElementById("edit-toggle").textContent = editing ? ui("concluir") : ui("editar");
   const extra = document.getElementById("edit-extra");
   extra.replaceChildren();
   if (ADMIN) extra.appendChild(el("span", { class: "sis-tag", id: "admin-tag" }, "Administração"));
   if (editing) {
     if (ADMIN) extra.appendChild(el("button", { class: "link-btn", type: "button", id: "estrutura-btn" }, "Estrutura do documento"));
-    extra.appendChild(el("button", { class: "link-btn", type: "button", id: "export-btn" }, "Exportar dados (JSON)"));
+    extra.appendChild(el("button", { class: "link-btn", type: "button", id: "export-btn" }, ui("exportarJson")));
+    if (ADMIN) extra.appendChild(el("button", { class: "link-btn", type: "button", id: "xml-btn" }, "Exportar documento.xml"));
+    if (ADMIN) extra.appendChild(el("button", { class: "link-btn", type: "button", id: "template-btn" }, "Exportar template (estrutura)"));
     if (ADMIN) extra.appendChild(el("button", { class: "link-btn", type: "button", id: "proposta-btn" }, "Comparar proposta (JSON)"));
     if (ADMIN) extra.appendChild(el("button", { class: "link-btn", type: "button", id: "import-btn" }, "Importar dados (JSON)"));
-    extra.appendChild(el("button", { class: "link-btn", type: "button", id: "reset-btn" }, "Restaurar conteúdo original"));
-    if (undoSnapshot) extra.appendChild(el("button", { class: "link-btn", type: "button", id: "undo-btn" }, "↺ Desfazer importação/restauração/adoção"));
+    extra.appendChild(el("button", { class: "link-btn", type: "button", id: "reset-btn" }, ui("restaurar")));
+    if (undoSnapshot) extra.appendChild(el("button", { class: "link-btn", type: "button", id: "undo-btn" }, ui("desfazer")));
   }
 }
 function setStatus(text) { const s = document.getElementById("save-status"); if (s) s.textContent = text; }
-async function doExport() {
-  const filename = SEED.meta.slug + ".json"; // slug da semente (ver LOCAL_KEY)
-  const json = JSON.stringify(state, null, 2);
+function doExport() { return baixar(SEED.meta.slug + SUFIXO + ".json", JSON.stringify(state, null, 2), "application/json"); } // slug da semente (ver LOCAL_KEY)
+async function baixar(filename, texto, tipo) {
   if (downloadsCap) {
     try {
-      const blob = new Blob([json], { type: "application/json" });
+      const blob = new Blob([texto], { type: tipo });
       await downloadsCap.save({ filename, data: blob });
       return;
     } catch (err) { /* tenta o modo local abaixo */ }
   }
   try {
-    const blob = new Blob([json], { type: "application/json" });
+    const blob = new Blob([texto], { type: tipo });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url; a.download = filename;
     document.body.appendChild(a); a.click(); document.body.removeChild(a);
     setTimeout(() => URL.revokeObjectURL(url), 1500);
   } catch (err) { /* nada a fazer */ }
+}
+/* ---------- exportar em XML (só administração) ----------
+   paraXml() escreve o estado exatamente como json_para_xml() do build.py: as
+   tabelas de conversão (listas, booleanos, mapas e a ordem das seções) vêm do
+   próprio build (XML_TABELAS), então não há regra duplicada. */
+function paraXml(doc) {
+  const T = XML_TABELAS, linhas = ['<?xml version="1.0" encoding="UTF-8"?>', "<documento>"];
+  const esc = t => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  const escA = t => esc(t).replace(/"/g, "&quot;").replace(/\r/g, "&#13;").replace(/\n/g, "&#10;").replace(/\t/g, "&#09;");
+  const filho = (c, k) => (c.endsWith("[]") ? c.slice(0, -2) : c) + "." + k;
+  const tem = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
+  function put(nome, valor, caminho, nivel, attr) {
+    const pad = "  ".repeat(nivel), abre = "<" + nome + (attr ? ` ${attr[0]}="${escA(attr[1])}"` : "");
+    let filhos = null, texto = null;
+    if (tem(T.mapas, caminho)) { const [item, a] = T.mapas[caminho]; filhos = Object.keys(valor).map(k => [item, valor[k], caminho + "." + item, [a, k]]); }
+    else if (tem(T.listas, caminho)) filhos = valor.map(v => [T.listas[caminho], v, caminho + "[]", null]);
+    else if (T.bools.includes(caminho)) texto = valor ? "true" : "false";
+    else if (valor && typeof valor === "object") filhos = Object.keys(valor).map(k => [k, valor[k], filho(caminho, k), null]);
+    else texto = String(valor);
+    if (filhos === null) { linhas.push(texto === "" ? `${pad}${abre} />` : `${pad}${abre}>${esc(texto)}</${nome}>`); return; }
+    if (!filhos.length) { linhas.push(`${pad}${abre} />`); return; }
+    linhas.push(`${pad}${abre}>`);
+    filhos.forEach(f => put(f[0], f[1], f[2], nivel + 1, f[3]));
+    linhas.push(`${pad}</${nome}>`);
+  }
+  T.dominios.forEach(d => put(d, doc[d], d, 1));
+  linhas.push("</documento>");
+  return linhas.join("\n") + "\n";
+}
+// Template: a estrutura do documento sem o conteúdo — identidade, raias, anéis,
+// telas, vocabulário e siglas; um bloco vazio por grupo (para as raias terem o que
+// mostrar), sem referências nem notas. Os elos que eram blocos saem com eles.
+function paraTemplate(s) {
+  const c = JSON.parse(JSON.stringify(s));
+  const eloBloco = new Set(c.modelo.elos.filter(e => e.tipo === "bloco").map(e => e.id));
+  c.modelo.elos = c.modelo.elos.filter(e => !eloBloco.has(e.id));
+  if (!c.modelo.elos.length) c.modelo.elos = [{ id: "geral", tipo: "agregado", abrev: "ger", rotulo: "documento todo", apelidos: [] }];
+  c.modelo.grupos.forEach(g => { if (eloBloco.has(g.filtroElo)) delete g.filtroElo; });
+  c.blocos = c.modelo.grupos.map(g => ({ id: g.id + "-1", grupo: g.id, nome: "Novo bloco", resumo: "", secoes: [{ titulo: "Itens", itens: [] }], sistemas: [] }));
+  c.normas = []; c.notas = [];
+  c.meta.slug = c.meta.slug + "-modelo"; // outra chave de armazenamento: não se mistura com o documento de origem
+  c.meta.titulo = c.meta.titulo + " (modelo)";
+  c.meta.margem = [];
+  return c;
+}
+function exportarXml(template) {
+  const doc = template ? paraTemplate(state) : state;
+  if (!validShape(doc)) { setStatus("Não foi possível exportar: o resultado não seria um documento válido."); return; }
+  baixar((template ? "documento-modelo" : "documento") + SUFIXO + ".xml", paraXml(doc), "application/xml");
 }
 // Backup de um nível para "Desfazer importação/restauração": guardado como
 // JSON (não a referência) logo antes de qualquer mutação em doReset/handleImportFile,
@@ -1505,7 +1687,7 @@ function doUndo() {
   scheduleSave();
 }
 function doReset() {
-  if (!confirm("Restaurar todo o conteúdo para a versão original? Isso substitui as edições atuais.")) return;
+  if (!confirm(ui("restaurarConfirma"))) return;
   undoSnapshot = JSON.stringify(state);
   state = cloneSeed();
   closeDrawer(); // o que o drawer mostrava (bloco, painel de estrutura) vem do estado antigo
@@ -1622,10 +1804,25 @@ function importedModelo(obj) {
 function completeMeta(m) {
   const sm = SEED.meta;
   const out = { slug: sm.slug };
+  if (sm.versao) out.versao = sm.versao; // como o slug: é do build, nunca do arquivo
+  if (sm.idioma) out.idioma = sm.idioma;  // idem
+  if (sm.interface) out.interface = Object.assign({}, sm.interface); // idem
   for (const k of ["titulo", "icone", "subtitulo"]) out[k] = (typeof m[k] === "string" && m[k].trim() !== "") ? m[k] : sm[k];
   out.margem = (Array.isArray(m.margem) && m.margem.every(s => typeof s === "string")) ? m.margem : (sm.margem || []).slice();
   out.atualizado = typeof m.atualizado === "string" ? m.atualizado : sm.atualizado;
+  // apresentação: a do arquivo, montada campo a campo (validShape já conferiu a forma); sem ela, a do build, se houver
+  const a = m.apresentacao !== undefined ? m.apresentacao : sm.apresentacao;
+  if (a) out.apresentacao = { titulo: a.titulo, paragrafos: a.paragrafos.slice(),
+    links: (a.links || []).map(l => ({ rotulo: l.rotulo, url: l.url })), botao: a.botao };
   return out;
+}
+// Mesmas regras de validate_apresentacao() do build.py.
+function validApresentacao(a) {
+  const isTxt = v => typeof v === "string" && v.trim() !== "";
+  if (!a || typeof a !== "object" || Array.isArray(a) || !isTxt(a.titulo) || !isTxt(a.botao)) return false;
+  if (!Array.isArray(a.paragrafos) || !a.paragrafos.length || !a.paragrafos.every(isTxt)) return false;
+  const links = a.links === undefined ? [] : a.links;
+  return Array.isArray(links) && links.every(l => l && typeof l === "object" && isTxt(l.rotulo) && typeof l.url === "string" && /^https?:\/\//.test(l.url));
 }
 // Confere não só a presença de meta/blocos/normas/notas (forma de alto nível),
 // mas o tipo de cada campo que o render de fato lê — um JSON importado é
@@ -1641,6 +1838,7 @@ function validShape(obj) {
     const v = obj.meta[k];
     if (v !== undefined && !(typeof v === "string" && v.trim() !== "")) return false;
   }
+  if (obj.meta.apresentacao !== undefined && !validApresentacao(obj.meta.apresentacao)) return false;
   if (!Array.isArray(obj.blocos) || !Array.isArray(obj.normas) || !Array.isArray(obj.notas)) return false;
   const isStr = v => typeof v === "string";
   for (const b of obj.blocos) {
@@ -1693,6 +1891,9 @@ async function lerEstadoDeArquivo(file) {
   try { parsed = JSON.parse(await file.text()); }
   catch (err) { alert("Não foi possível ler este arquivo. Confira se é um JSON exportado por \"" + SEED.meta.titulo + "\"."); return null; }
   if (!validShape(parsed)) { alert("Este arquivo não tem o formato esperado, ou algum item dentro dele (bloco, norma, sigla...) está incompleto."); return null; }
+  // de outro idioma (sem meta.idioma: um arquivo do principal, de antes dos idiomas)
+  const idiomaArq = (parsed.meta && typeof parsed.meta.idioma === "string") ? parsed.meta.idioma : VARIANTES[0].idioma;
+  if (idiomaArq !== VARIANTE.idioma) { alert(`Este arquivo é do documento em ${idiomaArq}; a página está em ${VARIANTE.idioma}. Abra a página no idioma do arquivo.`); return null; }
   // Monta o estado campo a campo (nunca Object.assign({}, seed, parsed), que
   // copiaria QUALQUER chave de nível superior do arquivo importado, inclusive uma
   // chave literal "__proto__" — um arquivo JSON malicioso poderia usar isso para
@@ -1843,11 +2044,109 @@ function adotarProposta() {
   setStatus(`${sel.length} mudança${sel.length === 1 ? " adotada" : "s adotadas"}.`);
 }
 
+/* ---------- aviso modal ----------
+   Um único modal (#modal), para dois usos: a apresentação do documento na
+   primeira visita (meta.apresentacao; também em "Sobre este documento") e o
+   aviso de que a cópia salva neste navegador é de outra versão do conteúdo.
+   Foco preso dentro dele; Esc só fecha o que pode ser dispensado. */
+let modalDispensavel = false, modalAoFechar = null, modalOpener = null;
+function abrirModal({ titulo, paragrafos = [], links = [], botoes, dispensavel = true, aoFechar = null }) {
+  modalOpener = document.activeElement;
+  modalDispensavel = dispensavel; modalAoFechar = aoFechar;
+  const card = document.getElementById("modal-card");
+  card.replaceChildren(el("h2", { id: "modal-titulo" }, titulo), ...paragrafos.map(t => el("p", {}, t)));
+  const ok = links.map(l => ({ l, href: safeHref(l.url) })).filter(x => x.href);
+  if (ok.length) card.appendChild(el("ul", { class: "modal-links" }, ok.map(({ l, href }) =>
+    el("li", {}, el("a", { href, target: "_blank", rel: "noopener noreferrer" }, l.rotulo + " ↗")))));
+  const acoes = el("div", { class: "modal-acoes" });
+  botoes.forEach(b => {
+    const btn = el("button", { type: "button", class: "btn" + (b.primario ? " btn-primary" : ""), "data-modal-acao": b.id || "" }, b.rotulo);
+    btn.addEventListener("click", () => { fecharModal(false); if (b.acao) b.acao(); });
+    acoes.appendChild(btn);
+  });
+  card.appendChild(acoes);
+  document.getElementById("modal").hidden = false;
+  focusLater(".modal-acoes .btn-primary");
+}
+function fecharModal(chamarAoFechar = true) {
+  const m = document.getElementById("modal");
+  if (m.hidden) return;
+  m.hidden = true;
+  const cb = modalAoFechar; modalAoFechar = null;
+  if (modalOpener && modalOpener.focus) modalOpener.focus();
+  if (chamarAoFechar && cb) cb();
+}
+document.addEventListener("keydown", e => {
+  const m = document.getElementById("modal");
+  if (m.hidden) return;
+  if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); if (modalDispensavel) fecharModal(); return; }
+  if (e.key === "Tab") {
+    const f = [...m.querySelectorAll("a[href], button")];
+    if (!f.length) return;
+    const i = f.indexOf(document.activeElement);
+    if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); }
+    else if (!e.shiftKey && (i === -1 || i === f.length - 1)) { e.preventDefault(); f[0].focus(); }
+    e.stopPropagation();
+  }
+}, true);
+
+// Apresentação: na primeira visita a este documento neste navegador (marca em
+// localStorage, por documento); depois, pelo link "Sobre este documento".
+const VISITA_KEY = SEED.meta.slug + ":visitado";
+function jaVisitou() { try { return localStorage.getItem(VISITA_KEY) === "1"; } catch (e) { return false; } }
+function marcarVisita() { try { localStorage.setItem(VISITA_KEY, "1"); } catch (e) { /* sem armazenamento: a apresentação volta na próxima visita */ } }
+function mostrarApresentacao() {
+  const a = state.meta.apresentacao;
+  if (!a) return;
+  abrirModal({ titulo: a.titulo, paragrafos: a.paragrafos, links: a.links || [], botoes: [{ id: "ok", rotulo: a.botao, primario: true, acao: marcarVisita }], aoFechar: marcarVisita });
+}
+function atualizarSobre() { document.getElementById("sobre-btn").hidden = !state.meta.apresentacao; }
+
+// A versão de um documento (meta.versao, SemVer) é a do build publicado.
+function mostrarVersao() {
+  const v = SEED.meta.versao, p = document.getElementById("versao");
+  p.textContent = v ? ui("versao", { versao: v }) : ""; p.hidden = !v;
+}
+// Igual ao publicado? Compara o conteúdo com as chaves ordenadas (a ordem das
+// chaves não é conteúdo) e ignora meta.atualizado (todo salvamento o muda).
+const canon = v => Array.isArray(v) ? v.map(canon)
+  : (v && typeof v === "object") ? Object.fromEntries(Object.keys(v).sort().map(k => [k, canon(v[k])])) : v;
+function igualAoPublicado(s) {
+  const a = JSON.parse(JSON.stringify(s)); a.meta.atualizado = SEED.meta.atualizado;
+  return JSON.stringify(canon(a)) === JSON.stringify(canon(cloneSeed()));
+}
+// Cópia salva diferente da publicada (editada aqui, ou de outra versão):
+// perguntar antes de trocá-la. Até a escolha, a cópia continua guardada
+// (fechar a aba não perde nada); "continuar" só existe se ela for válida.
+function avisarConteudoDiferente({ salvo, local, mesmaVersao }, depois) {
+  const sincronizar = async () => { await doSave(); setStatus(ui("sincronizado")); depois(); };
+  const botoes = [{ id: "sincronizar", rotulo: ui("sincronizarSemExportar"), acao: sincronizar }];
+  if (local) botoes.push({ id: "manter", rotulo: ui("continuarAlteracoes"), acao: () => {
+    state = local; SIGLA_RE = null;
+    currentView = state.modelo.vistas[0].id;
+    renderAll(); updateEditControls();
+    setStatus(ui("usandoLocais"));
+    depois();
+  } });
+  botoes.push({ id: "exportar", rotulo: ui("exportarESincronizar"), primario: true,
+    acao: async () => { await baixar(SEED.meta.slug + "-alteracoes-locais" + SUFIXO + ".json", JSON.stringify(salvo, null, 2), "application/json"); sincronizar(); } });
+  abrirModal({
+    titulo: mesmaVersao ? ui("avisoLocalTitulo") : ui("avisoVersaoTitulo"),
+    paragrafos: [
+      mesmaVersao ? ui("avisoLocalTexto") : ui("avisoVersaoTexto"),
+      ui("avisoOpcoes"),
+    ],
+    dispensavel: false,
+    botoes,
+  });
+}
+
 /* ---------- persistência: capacidade db, com alternativa local ---------- */
 // O slug vem SEMPRE da semente (meta.json do build), nunca do estado nem de um
 // arquivo importado: é ele que decide onde este documento guarda os dados no
 // navegador, e um arquivo de fora não pode redirecionar esse armazenamento.
-const LOCAL_KEY = SEED.meta.slug + ":content/main";
+const DOC_CONTEUDO = PRINCIPAL ? "content/main" : "content/main-" + VARIANTE.idioma; // um salvamento por idioma
+const LOCAL_KEY = SEED.meta.slug + ":" + DOC_CONTEUDO;
 function makeLocalDb() {
   return {
     doc: () => ({
@@ -1862,12 +2161,12 @@ function makeLocalDb() {
 }
 let saveTimer = null, saving = false, pendingAgain = false;
 function scheduleSave() {
-  setStatus(dbMode ? "Salvando…" : "");
+  setStatus(dbMode ? ui("salvando") : "");
   if (saveTimer) clearTimeout(saveTimer);
-  saveTimer = setTimeout(doSave, 600);
+  saveTimer = setTimeout(() => { saveTimer = null; doSave(); }, 600); // limpo ao disparar: flushPendingSave só salva o que ainda está pendente
 }
 async function doSave() {
-  if (!db) { setStatus("Alterações não são salvas nesta janela"); return; }
+  if (!db) { setStatus(ui("semSalvamento")); return; }
   if (saving) { pendingAgain = true; return; }
   saving = true;
   const prevAtualizado = state.meta.atualizado;
@@ -1876,11 +2175,11 @@ async function doSave() {
     // Salva junto a versão do build atual (ver SEED_VERSION) -- é o que
     // permite ao init() da próxima visita saber se este salvamento já está
     // desatualizado em relação a um conteúdo publicado depois dele.
-    await db.doc("content/main").set({ version: SEED_VERSION, state });
-    setStatus(pendingAgain ? "Salvando…" : (dbMode === "local" ? "Salvo neste navegador" : "Salvo"));
+    await db.doc(DOC_CONTEUDO).set({ version: SEED_VERSION, state });
+    setStatus(pendingAgain ? ui("salvando") : (dbMode === "local" ? ui("salvoLocal") : ui("salvo")));
   } catch (err) {
     state.meta.atualizado = prevAtualizado; // o salvamento falhou -- não finge que atualizou
-    setStatus("Não foi possível salvar");
+    setStatus(ui("naoSalvou"));
   } finally {
     saving = false;
     if (pendingAgain) { pendingAgain = false; scheduleSave(); }
@@ -1901,7 +2200,7 @@ async function getCap(name) {
   try { return await window.claude.use(name); } catch (e) { return null; }
 }
 async function init() {
-  let contentWasRefreshed = false;
+  let desatualizado = null; // a cópia salva, quando difere da publicada
   db = await getCap("db");
   dbMode = db ? "cloud" : null;
   if (!db) {
@@ -1912,8 +2211,8 @@ async function init() {
   if (db) {
     try {
       let snap;
-      try { snap = await db.doc("content/main").get(); }
-      catch (e) { await new Promise(r => setTimeout(r, 500 + Math.random() * 400)); snap = await db.doc("content/main").get(); }
+      try { snap = await db.doc(DOC_CONTEUDO).get(); }
+      catch (e) { await new Promise(r => setTimeout(r, 500 + Math.random() * 400)); snap = await db.doc(DOC_CONTEUDO).get(); }
       if (snap.exists) {
         const raw = snap.data();
         // Salvamentos de antes de SEED_VERSION existir guardavam o próprio
@@ -1923,20 +2222,18 @@ async function init() {
         const wrapped = raw && typeof raw === "object" && typeof raw.version === "string" && raw.state && typeof raw.state === "object";
         const savedVersion = wrapped ? raw.version : null;
         const savedState = wrapped ? raw.state : raw;
-        if (savedVersion === SEED_VERSION) {
-          state = Object.assign({}, cloneSeed(), savedState);
-        } else {
-          // O conteúdo publicado mudou desde o último salvamento feito neste
-          // navegador (ou não há como saber, por ser de antes de existir essa
-          // marca de versão) -- prioriza a versão nova em vez de uma cópia
-          // local possivelmente desatualizada. É isto que faz uma correção de
-          // conteúdo (ex.: um link consertado) chegar a quem já tinha editado
-          // algo neste navegador antes, inclusive num hard refresh: sem isto,
-          // o Object.assign acima substituiria cada array (blocos/normas/
-          // notas/siglas) pela versão salva, por mais antiga que estivesse,
-          // para sempre -- até alguém lembrar de clicar em "Restaurar".
+        // Igual ao publicado: nada a perguntar. Diferente (edições feitas aqui,
+        // ou uma cópia de outra versão do conteúdo publicado): a página mostra a
+        // versão publicada e pergunta (avisarConteudoDiferente). Sem isto, uma
+        // correção publicada (ex.: um link consertado) nunca chegaria a quem já
+        // tinha editado algo neste navegador: o Object.assign substituiria cada
+        // array (blocos/normas/notas/siglas) pela cópia salva, para sempre.
+        const mesmaVersao = savedVersion === SEED_VERSION;
+        const local = Object.assign({}, cloneSeed(), savedState);
+        if (mesmaVersao && igualAoPublicado(local)) state = local;
+        else {
           state = cloneSeed();
-          contentWasRefreshed = true; // havia um snap.exists -- sempre houve algo pra descartar, formato antigo ou não
+          desatualizado = { salvo: savedState, local: validShape(local) ? local : null, mesmaVersao };
         }
         currentView = state.modelo.vistas[0].id; // a vista inicial é a primeira das vistas do estado carregado (podem ter sido reordenadas)
         renderAll();
@@ -1944,10 +2241,14 @@ async function init() {
     } catch (e) { /* mantém a semente */ }
   }
   updateEditControls();
-  if (contentWasRefreshed) setStatus("Conteúdo atualizado nesta página — uma edição local anterior foi substituída pela versão mais recente.");
+  const apresentar = () => { if (!jaVisitou()) mostrarApresentacao(); };
+  if (desatualizado) avisarConteudoDiferente(desatualizado, apresentar);
+  else apresentar();
 }
 
 /* ---------- início ---------- */
+aplicarInterface();
+mostrarVersao();
 renderAll();
 init();
 </script>
