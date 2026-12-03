@@ -1,0 +1,3136 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<documento>
+  <meta>
+    <slug>observatorio-acai</slug>
+    <versao>1.2.0</versao>
+    <titulo>Observatório do Açaí</titulo>
+    <icone>🫐</icone>
+    <subtitulo>A cadeia produtiva do açaí no Amapá e o quadro normativo que a regula — diagrama interativo e editável.</subtitulo>
+    <margem>
+      <p>† indica norma cujo número, texto ou vigência ainda precisa ser conferido; ‡, norma em tramitação. Sem marca: conferida em fonte oficial ou em publicação que a transcreve.</p>
+      <p>Segundo o boletim de mercado do Sebrae, a safra amapaense tem pico em abril e é defasada da paraense.</p>
+      <p>Utensílios e equipamentos combinam o material da Embrapa Amapá e a prática típica do estuário; falta validar em campo (Macapá, Santana, Bailique).</p>
+    </margem>
+    <atualizado>2026-09-25</atualizado>
+    <apresentacao>
+      <titulo>Bem-vindo ao Observatório do Açaí</titulo>
+      <paragrafos>
+        <p>Este é um documento vivo sobre a cadeia produtiva do açaí no Amapá — do açaizal ao consumidor — e sobre as normas federais, estaduais e municipais que a regulam. O diagrama mostra os elos da cadeia dentro dos sistemas de contexto que a cercam; clique num bloco ou num anel para ver os detalhes, e use o menu para a legislação, as instituições e os pontos em aberto.</p>
+        <p>O Observatório é o projeto piloto do Documento Vivo: um método para publicar pesquisa como uma página interativa, que qualquer pessoa pode ler e também editar. Em "Editar conteúdo" você pode corrigir ou acrescentar informações; o que você mudar fica salvo neste navegador e pode ser exportado e enviado à equipe responsável como proposta, que é comparada e incorporada ao documento publicado.</p>
+        <p>O framework que gera esta página é aberto: o conteúdo fica num arquivo XML com gramática própria, e um pequeno conjunto de scripts monta a página, confere os dados e cria documentos novos — sobre qualquer tema — já com um tutorial de uso. Os arquivos estão no repositório abaixo, para baixar e usar.</p>
+      </paragrafos>
+      <links>
+        <link>
+          <rotulo>Repositório do framework Documento Vivo</rotulo>
+          <url>https://github.com/FilipeFT/documento-vivo</url>
+        </link>
+      </links>
+      <botao>Explorar o Observatório</botao>
+    </apresentacao>
+  </meta>
+  <modelo>
+    <grupos>
+      <grupo>
+        <id>suprimentos</id>
+        <nome>Cadeia de suprimentos</nome>
+        <icone>📦</icone>
+        <subtitulo>produção, colheita, transporte e venda do fruto; insumos, máquinas, energia e utilidades</subtitulo>
+        <etiqueta>Cadeia de suprimentos</etiqueta>
+        <sequencial>false</sequencial>
+        <raia>true</raia>
+        <cor>sup</cor>
+        <filtroElo>apoio</filtroElo>
+      </grupo>
+      <grupo>
+        <id>principal</id>
+        <nome>Cadeia principal ou de processos</nome>
+        <icone>🌴</icone>
+        <subtitulo>do beneficiamento ao consumo final, em sequência</subtitulo>
+        <etiqueta>Cadeia principal</etiqueta>
+        <sequencial>true</sequencial>
+        <raia>true</raia>
+        <cor>principal</cor>
+      </grupo>
+      <grupo>
+        <id>auxiliar</id>
+        <nome>Cadeia auxiliar</nome>
+        <icone>🔬</icone>
+        <subtitulo>conhecimento, pesquisa, laboratórios e logística</subtitulo>
+        <etiqueta>Cadeia auxiliar</etiqueta>
+        <sequencial>false</sequencial>
+        <raia>true</raia>
+        <cor>aux</cor>
+        <filtroElo>auxiliar</filtroElo>
+      </grupo>
+      <grupo>
+        <id>circular</id>
+        <nome>Economia circular e de apoio</nome>
+        <icone>♻️</icone>
+        <subtitulo>além do modelo original: coprodutos, mão de obra, crédito e mercado</subtitulo>
+        <etiqueta>Economia circular e de apoio</etiqueta>
+        <sequencial>false</sequencial>
+        <raia>true</raia>
+        <cor>apoio</cor>
+        <filtroElo>apoio</filtroElo>
+      </grupo>
+      <grupo>
+        <id>institucional</id>
+        <nome>Institucional</nome>
+        <etiqueta>Institucional</etiqueta>
+        <sequencial>false</sequencial>
+        <raia>false</raia>
+        <cor>neutro</cor>
+        <filtroElo>apoio</filtroElo>
+      </grupo>
+    </grupos>
+    <sistemas>
+      <sistema>
+        <id>normas</id>
+        <nome>Sistema de Normas Técnicas</nome>
+        <desc>Padrões de identidade, qualidade e registro de produtos — MAPA, DIAGRO.</desc>
+      </sistema>
+      <sistema>
+        <id>urbana</id>
+        <nome>Legislação Urbana</nome>
+        <desc>Uso e ocupação do solo urbano — sem equivalente direto nesta cadeia rural e extrativista.</desc>
+      </sistema>
+      <sistema>
+        <id>ambiental</id>
+        <nome>Legislação Ambiental</nome>
+        <desc>Licenciamento, manejo e território — SEMA, IBAMA, ICMBio, INCRA, SPU.</desc>
+      </sistema>
+      <sistema>
+        <id>sanitario</id>
+        <nome>Sistema Sanitário</nome>
+        <desc>Vigilância e segurança sanitária dos alimentos — Anvisa e vigilância estadual/municipal.</desc>
+      </sistema>
+      <sistema>
+        <id>trabalhista</id>
+        <nome>Sistema Trabalhista</nome>
+        <desc>Segurança e direitos no trabalho rural — MTE e normas regulamentadoras.</desc>
+      </sistema>
+      <sistema>
+        <id>tributario</id>
+        <nome>Sistema Tributário</nome>
+        <desc>Tributos e obrigações fiscais — SEFAZ e Receita Federal.</desc>
+      </sistema>
+      <sistema>
+        <id>educacional</id>
+        <nome>Sistema Educacional</nome>
+        <desc>Pesquisa, assistência técnica e capacitação — Embrapa, universidades, Sebrae, Senar, Senai.</desc>
+      </sistema>
+    </sistemas>
+    <elos>
+      <elo>
+        <id>e1</id>
+        <tipo>bloco</tipo>
+        <abrev>1</abrev>
+      </elo>
+      <elo>
+        <id>e2</id>
+        <tipo>bloco</tipo>
+        <abrev>2</abrev>
+      </elo>
+      <elo>
+        <id>e3</id>
+        <tipo>bloco</tipo>
+        <abrev>3</abrev>
+      </elo>
+      <elo>
+        <id>e4</id>
+        <tipo>bloco</tipo>
+        <abrev>4</abrev>
+      </elo>
+      <elo>
+        <id>e5</id>
+        <tipo>bloco</tipo>
+        <abrev>5</abrev>
+      </elo>
+      <elo>
+        <id>e6</id>
+        <tipo>bloco</tipo>
+        <abrev>6</abrev>
+      </elo>
+      <elo>
+        <id>e7</id>
+        <tipo>bloco</tipo>
+        <abrev>7</abrev>
+      </elo>
+      <elo>
+        <id>e8</id>
+        <tipo>bloco</tipo>
+        <abrev>8</abrev>
+      </elo>
+      <elo>
+        <id>e9</id>
+        <tipo>bloco</tipo>
+        <abrev>9</abrev>
+      </elo>
+      <elo>
+        <id>e10</id>
+        <tipo>bloco</tipo>
+        <abrev>10</abrev>
+      </elo>
+      <elo>
+        <id>auxiliar</id>
+        <tipo>agregado</tipo>
+        <abrev>aux</abrev>
+        <rotulo>cadeia auxiliar</rotulo>
+        <apelidos />
+      </elo>
+      <elo>
+        <id>apoio</id>
+        <tipo>agregado</tipo>
+        <abrev>apoio</abrev>
+        <rotulo>cadeia de apoio</rotulo>
+        <apelidos>
+          <apelido>apo</apelido>
+          <apelido>p</apelido>
+        </apelidos>
+      </elo>
+    </elos>
+    <ecossistema>
+      <nucleo>Cadeia do açaí</nucleo>
+      <nota>Modelo adaptado de Blumenschein (2004, UnB) — a cadeia produtiva situada em sete sistemas de contexto.</nota>
+      <semItem>Esse sistema faz parte do modelo original (Blumenschein, 2004) mas, por ora, não tem um equivalente direto identificado no Amapá.</semItem>
+      <dicaChip>Ver no Institucional</dicaChip>
+    </ecossistema>
+    <vistas>
+      <vista>
+        <id>cadeia</id>
+        <tipo>diagrama</tipo>
+        <rotulo>Cadeia</rotulo>
+        <icone>🗺️</icone>
+        <titulo>Cadeia produtiva do açaí</titulo>
+        <intro>Um documento vivo sobre o caminho do açaí, do açaizal ao consumidor, situado — conforme a metodologia de Blumenschein (2004) — entre cadeia de suprimentos, cadeia auxiliar e os sete sistemas de contexto que a regulam. Inclui utensílios, equipamentos de cada etapa e as normas federais, estaduais (Amapá, Pará e Amazonas) e municipais aplicáveis.</intro>
+        <componentes>
+          <componente>ecossistema</componente>
+          <componente>raias</componente>
+        </componentes>
+      </vista>
+      <vista>
+        <id>legislacao</id>
+        <tipo>normas</tipo>
+        <rotulo>Legislação</rotulo>
+        <icone>📚</icone>
+        <titulo>Legislação</titulo>
+        <intro>Normas federais, estaduais (Amapá, Pará e Amazonas) e municipais aplicáveis. {aConferir} indica número, texto ou vigência ainda a confirmar na fonte oficial.</intro>
+        <colunas>
+          <esfera>Esfera</esfera>
+          <norma>Norma</norma>
+          <resumo>Resumo</resumo>
+          <elos>Elos</elos>
+        </colunas>
+        <ordemEsferas>
+          <esfera>Federal</esfera>
+          <esfera>Amapá</esfera>
+          <esfera>Pará</esfera>
+          <esfera>Amazonas</esfera>
+          <esfera>Macapá</esfera>
+          <esfera>Belém</esfera>
+          <esfera>Manaus</esfera>
+          <esfera>Outros estados</esfera>
+          <esfera>Técnicas</esfera>
+        </ordemEsferas>
+        <rotulos>
+          <busca>Buscar na legislação…</busca>
+          <buscaAria>Buscar na legislação</buscaAria>
+          <contagem>{total} normas · mostrando {visiveis}</contagem>
+          <adicionar>+ adicionar norma</adicionar>
+          <filtroElo>elo</filtroElo>
+          <aConferir>a conferir</aConferir>
+          <verElo>Ver legislação deste elo →</verElo>
+          <verAplicavel>Ver legislação aplicável →</verAplicavel>
+        </rotulos>
+      </vista>
+      <vista>
+        <id>institucional</id>
+        <tipo>cartoes</tipo>
+        <rotulo>Institucional</rotulo>
+        <icone>🏛️</icone>
+        <titulo>Ambiente institucional</titulo>
+        <intro>Quem regula, fiscaliza e apoia a cadeia.</intro>
+        <grupo>institucional</grupo>
+      </vista>
+      <vista>
+        <id>notas</id>
+        <tipo>lista</tipo>
+        <rotulo>Notas</rotulo>
+        <icone>📝</icone>
+        <titulo>Pontos em aberto</titulo>
+        <intro>Lacunas e itens para a próxima rodada de pesquisa.</intro>
+        <fonte>notas</fonte>
+      </vista>
+    </vistas>
+  </modelo>
+  <blocos>
+    <bloco>
+      <id>e1</id>
+      <grupo>suprimentos</grupo>
+      <nome>Produção primária</nome>
+      <resumo>Manejo de açaizais nativos (várzea, baixios e grotas) e cultivo (várzea e terra firme irrigada; sistemas agroflorestais). Inclui viveiro de mudas.</resumo>
+      <secoes>
+        <secao>
+          <titulo>Entradas</titulo>
+          <itens>
+            <item>Açaizal nativo de várzea e estuário (touceiras de Euterpe oleracea); baixios e grotas</item>
+            <item>Espécies: E. oleracea (touceira; estuário) e E. precatoria (solteiro; terra firme)</item>
+            <item>Sementes e mudas de matrizes selecionadas; cultivares registradas (RNC)</item>
+            <item>Substrato, sacos ou tubetes e telas de sombreamento (viveiro)</item>
+            <item>Adubos orgânicos e minerais; corretivos (calcário)</item>
+            <item>Defensivos somente se registrados para a cultura</item>
+            <item>Água e energia para irrigação (plantios em terra firme)</item>
+            <item>Terra e território: propriedade, assentamento (PAE), RESEX ou RDS, várzea (área da União)</item>
+            <item>Mão de obra familiar ou comunitária; assistência técnica (ATER)</item>
+            <item>Combustível para rabeta e voadeira</item>
+            <item>Crédito rural e seguro (ZARC)</item>
+          </itens>
+        </secao>
+        <secao>
+          <titulo>Operações</titulo>
+          <itens>
+            <item>Planejamento e regularização: CAR, cadastro do produtor, declaração e relatório ambiental de manejo</item>
+            <item>Limpeza seletiva da área (roçagem sem eliminar todo o sub-bosque)</item>
+            <item>Desbaste de touceiras, mantendo estipes de diferentes idades</item>
+            <item>Enriquecimento: plantio de mudas nas clareiras</item>
+            <item>Manejo das espécies acompanhantes (palmeiras e árvores)</item>
+            <item>Poda de folhas e limpeza dos estipes</item>
+            <item>Adubação e irrigação (cultivos plantados)</item>
+            <item>Controle de plantas espontâneas, pragas e doenças</item>
+            <item>Manejo da água em várzea; manutenção de trilhas e pinguelas</item>
+            <item>Viveiro: coleta de sementes, semeadura, repicagem e aclimatação</item>
+            <item>Monitoramento de florada e safra; estimativa de produção</item>
+            <item>Palmito: corte de estipes excedentes apenas dentro da intensidade autorizada</item>
+          </itens>
+        </secao>
+        <secao>
+          <titulo>Utensílios</titulo>
+          <itens>
+            <item>Terçado ou facão, foice e machado</item>
+            <item>Enxada, enxadão, pá, cavadeira e rastelo</item>
+            <item>Podão de haste, serrote e tesoura de poda</item>
+            <item>Carrinho de mão, baldes e regador</item>
+            <item>Trena, GPS de mão e fichas de campo</item>
+            <item>Pinguelas, escadas de apoio e estacas</item>
+            <item>EPIs: botas, perneiras, luvas, chapéu e repelente</item>
+            <item>Canoa e remo</item>
+          </itens>
+        </secao>
+        <secao>
+          <titulo>Equipamentos</titulo>
+          <itens>
+            <item>Roçadeira costal; motosserra (com registro e uso autorizado)</item>
+            <item>Pulverizador costal</item>
+            <item>Motobomba, mangueiras, gotejadores ou microaspersores e filtros</item>
+            <item>Trator com implementos e reboque (terra firme)</item>
+            <item>Viveiro, casa de vegetação e telados</item>
+            <item>Embarcações: rabeta, voadeira e barco</item>
+            <item>Drone, GPS e SIG (inventário e mapeamento)</item>
+            <item>Gerador ou painel solar para bombeamento</item>
+          </itens>
+        </secao>
+        <secao>
+          <titulo>Saídas e resíduos</titulo>
+          <itens>
+            <item>Cachos maduros (fruto in natura), que seguem ao elo 2</item>
+            <item>Mudas prontas para plantio</item>
+            <item>Biomassa de roçagem e poda (cobertura e adubo orgânico)</item>
+            <item>Palmito e estipes (manejo autorizado); folhas e estipes para uso rural</item>
+            <item>Embalagens vazias de insumos (logística reversa de agrotóxicos)</item>
+            <item>Registros de manejo e safra (relatório anual)</item>
+            <item>Serviços ambientais: sombra, carbono e biodiversidade</item>
+          </itens>
+        </secao>
+        <secao>
+          <titulo>Atores</titulo>
+          <itens>
+            <item>Agroextrativistas e ribeirinhos; comunidades tradicionais (ex.: Bailique)</item>
+            <item>Produtores familiares e empresas rurais; viveiristas</item>
+            <item>Cooperativas e associações</item>
+            <item>ATER e pesquisa: RURAP, Embrapa Amapá, IEPA e SEBRAE-AP</item>
+            <item>Órgãos: SEMA-AP, ICMBio, INCRA, SPU e IBAMA</item>
+          </itens>
+          <margem>true</margem>
+        </secao>
+        <secao>
+          <titulo>Pontos críticos</titulo>
+          <itens>
+            <item>Sustentabilidade do manejo: densidade de touceiras, estipes por touceira e intensidade de extração de palmito</item>
+            <item>Poucos defensivos registrados para a cultura</item>
+            <item>Regularidade fundiária e ambiental (CAR, várzea da União, unidades de conservação)</item>
+            <item>Segurança do trabalho no campo (facão, motosserra, embarcações)</item>
+            <item>Rastreabilidade de origem e cadastro do produtor</item>
+            <item>Certificações e selos: FSC, orgânico e Indicação Geográfica (Bailique)</item>
+            <item>Variabilidade de safra: entressafra e preço</item>
+          </itens>
+          <margem>true</margem>
+        </secao>
+      </secoes>
+    </bloco>
+    <bloco>
+      <id>e2</id>
+      <grupo>suprimentos</grupo>
+      <nome>Colheita, debulha e acondicionamento</nome>
+      <resumo>Subida na palmeira com peconha, corte do cacho, debulha, catação e acondicionamento dos frutos para o transporte.</resumo>
+      <secoes>
+        <secao>
+          <titulo>Entradas</titulo>
+          <itens>
+            <item>Cachos maduros nas touceiras; calendário de safra e entressafra</item>
+            <item>Mão de obra especializada (peconheiros e apanhadores)</item>
+            <item>EPIs, água potável e alimentação para a jornada</item>
+            <item>Embalagens de campo: rasas ou paneiros, basquetas plásticas e sacos</item>
+            <item>Lonas para debulha e coberturas</item>
+            <item>Embarcação e combustível</item>
+            <item>Informação de maturação e de acesso (maré e nível do rio)</item>
+          </itens>
+        </secao>
+        <secao>
+          <titulo>Operações</titulo>
+          <itens>
+            <item>Verificar a maturação dos cachos</item>
+            <item>Escalar a palmeira com a peconha</item>
+            <item>Cortar o cacho (facão ou foice de haste)</item>
+            <item>Descer o cacho de forma controlada, sem cair na lama ou no solo</item>
+            <item>Debulhar (tirar os frutos do ráquis) sobre lona limpa</item>
+            <item>Catar e selecionar: frutos verdes, folhas, ráquis, insetos (barbeiros) e sujidades</item>
+            <item>Peneirar ou abanar para retirar impurezas</item>
+            <item>Acondicionar em recipiente limpo (rasa, basqueta ou saco) e cobrir</item>
+            <item>Medir (lata, rasa) ou pesar</item>
+            <item>Levar ao trapiche ou porto no menor tempo possível</item>
+            <item>Higienizar as mãos, os recipientes e o local de debulha</item>
+            <item>Destinar ráquis e rejeitos</item>
+          </itens>
+        </secao>
+        <secao>
+          <titulo>Utensílios</titulo>
+          <itens>
+            <item>Peconha (laço de fibra ou tecido)</item>
+            <item>Facão ou terçado; foice ou podão de haste</item>
+            <item>Lona plástica ou encerado</item>
+            <item>Peneira, abano ou tela</item>
+            <item>Rasa ou paneiro de fibra; basqueta plástica vazada; sacos</item>
+            <item>Bacias e baldes limpos</item>
+            <item>Pente ou debulhador manual</item>
+            <item>Balança de mola portátil; lata como medida de referência</item>
+            <item>Coberturas (lona e folhas)</item>
+            <item>EPIs: botas antiderrapantes, luvas, capacete, roupa de manga longa, repelente e protetor solar</item>
+          </itens>
+        </secao>
+        <secao>
+          <titulo>Equipamentos</titulo>
+          <itens>
+            <item>Cinto de segurança e talabarte com linha de vida (recomendável)</item>
+            <item>Escada ou apoio para subida (quando usados)</item>
+            <item>Colhedor de haste telescópica (protótipos)</item>
+            <item>Debulhadora mecânica (protótipos)</item>
+            <item>Mesa de catação no ponto de debulha</item>
+            <item>Balança calibrada</item>
+            <item>Embarcação de apoio: canoa e rabeta</item>
+            <item>Lanternas para trabalho na madrugada</item>
+          </itens>
+        </secao>
+        <secao>
+          <titulo>Saídas e resíduos</titulo>
+          <itens>
+            <item>Frutos debulhados e selecionados (in natura)</item>
+            <item>Ráquis e engaço: adubo, cobertura, artesanato, energia</item>
+            <item>Frutos verdes e rejeitos</item>
+            <item>Sacos, lonas e embalagens descartadas</item>
+            <item>Registro de origem: produtor, local e data</item>
+          </itens>
+        </secao>
+        <secao>
+          <titulo>Atores</titulo>
+          <itens>
+            <item>Peconheiros, apanhadores e debulhadores (frequentemente da própria família)</item>
+            <item>Donos de açaizal e agroextrativistas</item>
+            <item>Barqueiros e atravessadores</item>
+            <item>Agentes de ATER e de vigilância sanitária</item>
+          </itens>
+          <margem>true</margem>
+        </secao>
+        <secao>
+          <titulo>Pontos críticos</titulo>
+          <itens>
+            <item>Risco de queda e de ferimentos na subida</item>
+            <item>Animais peçonhentos e insetos</item>
+            <item>Contaminação do fruto: contato com solo e água suja; barbeiros (triatomíneos) e suas fezes (transmissão oral do Trypanosoma cruzi)</item>
+            <item>Tempo entre colheita e processamento (fermentação)</item>
+            <item>Limpeza dos recipientes e cobertura dos frutos</item>
+            <item>Rastreabilidade</item>
+          </itens>
+          <margem>true</margem>
+        </secao>
+      </secoes>
+    </bloco>
+    <bloco>
+      <id>e3</id>
+      <grupo>suprimentos</grupo>
+      <nome>Transporte primário e portos</nome>
+      <resumo>Da beira do rio ao ponto de beneficiamento: embarcações e desembarque do fruto in natura.</resumo>
+      <secoes>
+        <secao>
+          <titulo>Entradas</titulo>
+          <itens>
+            <item>Frutos debulhados em rasas, basquetas ou sacos</item>
+            <item>Embarcação, combustível e tripulação</item>
+            <item>Coberturas (lona e folhas) contra sol e chuva</item>
+            <item>Horários de maré e de chegada às feiras</item>
+          </itens>
+        </secao>
+        <secao>
+          <titulo>Operações</titulo>
+          <itens>
+            <item>Carregar sem contato dos frutos com solo ou lama</item>
+            <item>Travessia fluvial (ilhas para Macapá e Santana)</item>
+            <item>Desembarque em trapiche, rampa ou porto</item>
+            <item>Descarga e transporte urbano (carrinho, caminhonete, moto)</item>
+          </itens>
+        </secao>
+        <secao>
+          <titulo>Utensílios</titulo>
+          <itens>
+            <item>Rasa ou paneiro, basqueta plástica vazada, sacos</item>
+            <item>Lona, cordas, tampas e coberturas</item>
+            <item>Carrinhos de mão e de plataforma</item>
+            <item>Bacias e baldes; material de limpeza do barco</item>
+            <item>Coletes salva-vidas e material de segurança náutica</item>
+          </itens>
+        </secao>
+        <secao>
+          <titulo>Equipamentos</titulo>
+          <itens>
+            <item>Canoa, rabeta, voadeira, barco regional e balsa</item>
+            <item>Trapiche, rampa de desembarque e flutuantes</item>
+            <item>Caminhonete, caminhão baú e moto de carga</item>
+            <item>Rádio e GPS</item>
+            <item>Iluminação para descarga na madrugada</item>
+          </itens>
+        </secao>
+        <secao>
+          <titulo>Saídas e resíduos</titulo>
+          <itens>
+            <item>Frutos entregues ao ponto de beneficiamento</item>
+            <item>Resíduos: sacos, folhas, ráquis e frutos perdidos</item>
+            <item>Óleo e combustível de motores de embarcações</item>
+          </itens>
+        </secao>
+        <secao>
+          <titulo>Atores</titulo>
+          <itens>
+            <item>Barqueiros, arrais e marinheiros fluviais; carregadores</item>
+            <item>Capitania dos Portos (embarcações)</item>
+          </itens>
+          <margem>true</margem>
+        </secao>
+        <secao>
+          <titulo>Pontos críticos</titulo>
+          <itens>
+            <item>Contaminação do fruto por contato com solo, água suja e animais; triatomíneos</item>
+            <item>Tempo e temperatura: fermentação em recipientes sem ventilação; exposição ao sol</item>
+            <item>Segurança da navegação (coletes, habilitação e condição do barco)</item>
+            <item>Descarte irregular de resíduos na orla e no rio</item>
+          </itens>
+          <margem>true</margem>
+        </secao>
+      </secoes>
+    </bloco>
+    <bloco>
+      <id>e4</id>
+      <grupo>suprimentos</grupo>
+      <nome>Comercialização do fruto</nome>
+      <resumo>Compra e venda do fruto in natura: atravessadores, feiras, cooperativas e indústrias.</resumo>
+      <secoes>
+        <secao>
+          <titulo>Entradas</titulo>
+          <itens>
+            <item>Lotes de frutos (lata, rasa, saca)</item>
+            <item>Preço do dia; capital de giro do comprador</item>
+            <item>Nota fiscal do produtor; guia de trânsito quando exigida</item>
+            <item>Ponto de venda: porto, feira, trapiche ou indústria</item>
+          </itens>
+        </secao>
+        <secao>
+          <titulo>Operações</titulo>
+          <itens>
+            <item>Compra na beira ou na ilha (atravessador) ou direto do extrativista</item>
+            <item>Medição por lata, rasa ou paneiro, ou pesagem em balança</item>
+            <item>Negociação e pagamento (à vista, adiantamentos)</item>
+            <item>Venda a batedeiras, agroindústrias, cooperativas e feirantes</item>
+            <item>Emissão de documentos fiscais e de trânsito</item>
+            <item>Fiscalização de pesos, medidas e higiene</item>
+          </itens>
+        </secao>
+        <secao>
+          <titulo>Utensílios</titulo>
+          <itens>
+            <item>Latas e medidas de referência</item>
+            <item>Recibos, cadernetas e celular</item>
+          </itens>
+        </secao>
+        <secao>
+          <titulo>Equipamentos</titulo>
+          <itens>
+            <item>Balança calibrada (plataforma ou suspensa)</item>
+          </itens>
+        </secao>
+        <secao>
+          <titulo>Saídas e resíduos</titulo>
+          <itens>
+            <item>Notas fiscais e registros de compra (rastreabilidade)</item>
+            <item>Informação de preço (safra e entressafra)</item>
+          </itens>
+        </secao>
+        <secao>
+          <titulo>Atores</titulo>
+          <itens>
+            <item>Atravessadores (marreteiros), feirantes e compradores das batedeiras</item>
+            <item>Cooperativas e associações; agroindústrias; exportadores</item>
+            <item>Fiscalização: SEFAZ, DIAGRO, vigilância sanitária, INMETRO e órgão estadual de metrologia, PROCON</item>
+          </itens>
+          <margem>true</margem>
+        </secao>
+        <secao>
+          <titulo>Pontos críticos</titulo>
+          <itens>
+            <item>Diferença entre lata, rasa e peso (fraude de medida)</item>
+            <item>Rastreabilidade: origem, produtor e data</item>
+          </itens>
+          <margem>true</margem>
+        </secao>
+      </secoes>
+    </bloco>
+    <bloco>
+      <id>e5</id>
+      <grupo>principal</grupo>
+      <nome>Recepção, seleção e higienização</nome>
+      <resumo>Do desembarque dos frutos ao branqueamento (choque térmico): etapa decisiva para a segurança do açaí, inclusive contra a doença de Chagas.</resumo>
+      <secoes>
+        <secao>
+          <titulo>Entradas</titulo>
+          <itens>
+            <item>Frutos in natura (rasas e basquetas)</item>
+            <item>Água potável (rede ou poço tratado)</item>
+            <item>Hipoclorito de sódio (saneante regularizado)</item>
+            <item>Água fria ou gelo para o resfriamento</item>
+            <item>Energia e fonte de calor (gás, elétrica ou vapor)</item>
+            <item>Detergente neutro para equipamentos</item>
+            <item>Uniformes e EPIs</item>
+            <item>POPs e planilhas de registro</item>
+          </itens>
+        </secao>
+        <secao>
+          <titulo>Operações</titulo>
+          <itens>
+            <item>Recepção: conferir procedência, estado e peso</item>
+            <item>Seleção e catação em mesa: frutos verdes, impurezas e insetos</item>
+            <item>Primeira lavagem com água potável</item>
+            <item>Sanitização por imersão em água clorada (referência da Embrapa Amapá: 150 ppm por 15 min)</item>
+            <item>Enxágue com água potável</item>
+            <item>Branqueamento (choque térmico): 80 a 90 °C por 10 s</item>
+            <item>Resfriamento imediato (referência: água clorada a 50 ppm por cerca de 2 min)</item>
+            <item>Amolecimento em água morna, conforme o POP do estabelecimento</item>
+            <item>Registrar temperatura, tempo e concentração de cloro</item>
+            <item>Higienizar utensílios, tanques e bancadas ao fim da jornada</item>
+          </itens>
+        </secao>
+        <secao>
+          <titulo>Utensílios</titulo>
+          <itens>
+            <item>Mesa de catação em aço inox</item>
+            <item>Bacias, cestos e bombonas em inox ou plástico atóxico</item>
+            <item>Escumadeira e peneira inox</item>
+            <item>Canecas e dosadores inox</item>
+            <item>Escovas e panos de uso exclusivo</item>
+            <item>Termômetro de haste e cronômetro</item>
+            <item>Kit medidor de cloro livre; pHmetro</item>
+            <item>Lixeira com tampa e pedal</item>
+            <item>Mangueira e etiquetas de lote</item>
+          </itens>
+        </secao>
+        <secao>
+          <titulo>Equipamentos</titulo>
+          <itens>
+            <item>Máquina de branqueamento com controle digital de temperatura</item>
+            <item>Tanques de lavagem (cubas em série) e tanque de amolecimento</item>
+            <item>Fonte de calor: gás, resistência elétrica ou vapor de caldeira</item>
+            <item>Caixa d'água tampada com sistema de cloração e filtro</item>
+            <item>Bomba d'água</item>
+            <item>Balanças de bancada e de plataforma</item>
+            <item>Lavadora de frutos, esteira e elevador (agroindústria)</item>
+            <item>Resfriador (chiller) ou tanque com gelo</item>
+            <item>Drenagem, caixa de gordura e tratamento de efluentes</item>
+          </itens>
+        </secao>
+        <secao>
+          <titulo>Saídas e resíduos</titulo>
+          <itens>
+            <item>Frutos higienizados e branqueados</item>
+            <item>Efluentes de lavagem (matéria orgânica e cloro)</item>
+            <item>Rejeitos: frutos verdes, impurezas e insetos</item>
+            <item>Embalagens vazias de saneantes</item>
+            <item>Registros de temperatura, tempo e cloro</item>
+          </itens>
+        </secao>
+        <secao>
+          <titulo>Atores</titulo>
+          <itens>
+            <item>Batedores artesanais e agroindústrias</item>
+            <item>Responsáveis técnicos (engenharia de alimentos, nutrição e química)</item>
+            <item>Embrapa Amapá (BPF e choque térmico), SEBRAE-AP e vigilância sanitária</item>
+            <item>Fabricantes de equipamentos em inox (Belém e Macapá)</item>
+          </itens>
+          <margem>true</margem>
+        </secao>
+        <secao>
+          <titulo>Pontos críticos</titulo>
+          <itens>
+            <item>Temperatura e tempo do branqueamento</item>
+            <item>Concentração de cloro e tempo de contato</item>
+            <item>Potabilidade e reservação da água</item>
+            <item>Contaminação cruzada entre frutos crus e processados</item>
+            <item>Higiene e saúde do manipulador (ASO, vacinação e treinamento)</item>
+            <item>Vetores e pragas (triatomíneos atraídos pela luz): telas e portas</item>
+            <item>Utensílios: evitar madeira e plásticos deteriorados</item>
+          </itens>
+          <margem>true</margem>
+        </secao>
+      </secoes>
+    </bloco>
+    <bloco>
+      <id>e6</id>
+      <grupo>principal</grupo>
+      <nome>Despolpamento e beneficiamento</nome>
+      <resumo>Batedeira artesanal ou agroindústria: extração da polpa com água, padronização, controle de qualidade e destinação do caroço.</resumo>
+      <secoes>
+        <secao>
+          <titulo>Entradas</titulo>
+          <itens>
+            <item>Frutos higienizados, branqueados e amolecidos</item>
+            <item>Água potável para a extração (quantidade controlada)</item>
+            <item>Energia elétrica</item>
+            <item>Produtos de limpeza e sanitização</item>
+            <item>Uniformes e EPIs</item>
+            <item>Embalagens e insumos de envase (planejados)</item>
+            <item>Gelo</item>
+            <item>POPs, planilhas e rótulos</item>
+          </itens>
+        </secao>
+        <secao>
+          <titulo>Operações</titulo>
+          <itens>
+            <item>Despolpar na despolpadeira (fricção com água) e peneirar</item>
+            <item>Padronizar: ajustar a água para obter o teor de sólidos declarado</item>
+            <item>Homogeneizar</item>
+            <item>Controlar a qualidade: sólidos totais, pH, Brix, aspecto e cheiro</item>
+            <item>Retirar e destinar o caroço</item>
+            <item>Registrar lote e rastreabilidade</item>
+            <item>Higienizar equipamentos e bancadas após a jornada</item>
+            <item>Controlar pragas e vetores</item>
+            <item>Gerir resíduos e efluentes</item>
+            <item>Encaminhar a polpa ao envase (elo 7) ou à venda imediata</item>
+          </itens>
+        </secao>
+        <secao>
+          <titulo>Utensílios</titulo>
+          <itens>
+            <item>Bacias, baldes e bombonas em inox ou plástico atóxico</item>
+            <item>Peneiras e coadores inox (malhas)</item>
+            <item>Canecas e dosadores inox; pás e colheres inox</item>
+            <item>Funis e mangueiras sanitárias</item>
+            <item>Refratômetro (Brix), pHmetro, termômetro e balança</item>
+            <item>Recipientes de resíduo com tampa</item>
+            <item>Escovas e esponjas de uso exclusivo</item>
+            <item>Touca, avental, luvas, botas e máscara</item>
+          </itens>
+        </secao>
+        <secao>
+          <titulo>Equipamentos</titulo>
+          <itens>
+            <item>Despolpadeira ou batedeira de açaí em aço inox (eixo vertical ou horizontal; motor elétrico)</item>
+            <item>Peneira vibratória ou finisher (agroindústria)</item>
+            <item>Bomba sanitária e tubulação inox</item>
+            <item>Tanque pulmão com agitador (homogeneização)</item>
+            <item>Trocador de calor ou pasteurizador (elo 7)</item>
+            <item>Balança de plataforma</item>
+            <item>Exaustor e telas nas aberturas</item>
+            <item>Sistema de tratamento de efluentes</item>
+            <item>Gerador de contingência</item>
+          </itens>
+        </secao>
+        <secao>
+          <titulo>Saídas e resíduos</titulo>
+          <itens>
+            <item>Polpa de açaí, tradicionalmente chamada de “vinho”; hoje rotulada pelo percentual de sólidos totais (IN SDA 37/2018), embora fino/médio/grosso — categorias da antiga IN 1/2000, já superada — ainda seja o termo comercial mais usado</item>
+            <item>Caroço: principal resíduo sólido (ver cadeia auxiliar)</item>
+            <item>Efluente com alta carga orgânica</item>
+            <item>Embalagens e sobras</item>
+            <item>Registros de lote</item>
+          </itens>
+        </secao>
+        <secao>
+          <titulo>Atores</titulo>
+          <itens>
+            <item>Batedores artesanais (frequentemente MEI) e agroindústrias de polpa</item>
+            <item>Cooperativas de extrativistas</item>
+            <item>Fabricantes de equipamentos (Belém e Macapá)</item>
+            <item>Técnicos: Embrapa Amapá, SEBRAE-AP, IEPA e IFAP</item>
+            <item>Fiscalização: vigilância sanitária (SMVS e SVS-GEA), DIAGRO/SIE-AP, SIM de Macapá, MAPA e PROCON</item>
+          </itens>
+          <margem>true</margem>
+        </secao>
+        <secao>
+          <titulo>Pontos críticos</titulo>
+          <itens>
+            <item>Teor de sólidos compatível com o rótulo (padrão do MAPA)</item>
+            <item>Adulteração (goma, emulsificantes): fiscalizada pelo PROCON e pela vigilância sanitária</item>
+            <item>Água potável e reservação</item>
+            <item>Temperatura e tempo de exposição; prazo de venda curto (produto perecível)</item>
+            <item>Higienização e ausência de contaminação cruzada</item>
+            <item>Alvará ou licença sanitária, responsável técnico e registro no órgão competente</item>
+            <item>Segurança em máquinas: proteções, aterramento e treinamento (NR-12)</item>
+            <item>Descarte do caroço</item>
+          </itens>
+          <margem>true</margem>
+        </secao>
+      </secoes>
+    </bloco>
+    <bloco>
+      <id>e7</id>
+      <grupo>principal</grupo>
+      <nome>Conservação, envase e rotulagem</nome>
+      <resumo>Estabilização da polpa (pasteurização e/ou congelamento), embalagem, identificação do lote e armazenamento na origem.</resumo>
+      <secoes>
+        <secao>
+          <titulo>Entradas</titulo>
+          <itens>
+            <item>Polpa padronizada</item>
+            <item>Embalagens: sacos de polietileno de grau alimentício, potes, baldes, sachês, bag-in-box e tambores</item>
+            <item>Embalagens secundárias: caixas de papelão e filme</item>
+            <item>Rótulos, etiquetas e tinta de codificação</item>
+            <item>Frio (gelo e câmara) e energia</item>
+            <item>POPs, planilhas e estudos de validade</item>
+          </itens>
+        </secao>
+        <secao>
+          <titulo>Operações</titulo>
+          <itens>
+            <item>Pasteurizar (quando adotado) e resfriar rapidamente</item>
+            <item>Dosar, ensacar ou envasar e selar</item>
+            <item>Codificar: lote, fabricação e validade</item>
+            <item>Rotular conforme as normas</item>
+            <item>Congelar (câmara, túnel ou freezer); referência do Pará para batedores: –18 a –25 °C</item>
+            <item>Armazenar congelado e controlar a temperatura</item>
+            <item>Paletizar e expedir</item>
+            <item>Coletar amostras para análise</item>
+            <item>Manter rastreabilidade e plano de recolhimento</item>
+            <item>Higienizar</item>
+          </itens>
+        </secao>
+        <secao>
+          <titulo>Utensílios</titulo>
+          <itens>
+            <item>Dosadores e jarras graduadas inox; funis</item>
+            <item>Bacias e baldes inox</item>
+            <item>Balança de bancada</item>
+            <item>Termômetro de haste ou infravermelho</item>
+            <item>Seladora manual ou de pedal</item>
+            <item>Etiquetas adesivas e lacres</item>
+            <item>Caixas plásticas</item>
+            <item>Planilhas de registro e prancheta</item>
+            <item>EPIs</item>
+          </itens>
+        </secao>
+        <secao>
+          <titulo>Equipamentos</titulo>
+          <itens>
+            <item>Pasteurizador: trocador de calor de placas ou tubular, ou tanque encamisado</item>
+            <item>Resfriador (chiller)</item>
+            <item>Envasadora dosadora e ensacadeira</item>
+            <item>Seladora térmica (pedal ou contínua); embaladora</item>
+            <item>Codificador ou datador (jato de tinta ou laser)</item>
+            <item>Detector de metais (agroindústria)</item>
+            <item>Esteira</item>
+            <item>Freezers horizontais e verticais; câmara fria; túnel de congelamento</item>
+            <item>Registradores de temperatura (data loggers)</item>
+            <item>Paleteira, empilhadeira e paletes</item>
+            <item>Gerador</item>
+          </itens>
+        </secao>
+        <secao>
+          <titulo>Saídas e resíduos</titulo>
+          <itens>
+            <item>Polpa congelada ou pasteurizada, em embalagens de varejo e de uso industrial</item>
+            <item>Misturas (“mix”) com xarope de guaraná ou outros ingredientes</item>
+            <item>Sobras de embalagem, rótulos e filmes</item>
+            <item>Lotes retidos ou reprovados</item>
+            <item>Registros de temperatura e de lote</item>
+          </itens>
+        </secao>
+        <secao>
+          <titulo>Atores</titulo>
+          <itens>
+            <item>Agroindústrias e batedores com câmara fria ou freezer exclusivo</item>
+            <item>Fornecedores de embalagens e gráficas</item>
+            <item>Empresas de refrigeração e manutenção</item>
+            <item>Fiscalização: MAPA, vigilância sanitária, DIAGRO e INMETRO</item>
+          </itens>
+          <margem>true</margem>
+        </secao>
+        <secao>
+          <titulo>Pontos críticos</titulo>
+          <itens>
+            <item>Temperatura de congelamento e cadeia do frio</item>
+            <item>Validade definida por estudo e informada no rótulo</item>
+            <item>Rotulagem: denominação, teor de sólidos, ingredientes, alergênicos, tabela nutricional e lote</item>
+            <item>Conteúdo líquido correto</item>
+            <item>Embalagem e utensílios adequados ao contato com alimentos</item>
+            <item>Padrões microbiológicos e contaminantes</item>
+            <item>Registro do produto e do estabelecimento</item>
+            <item>Recolhimento (recall) e rastreabilidade</item>
+          </itens>
+          <margem>true</margem>
+        </secao>
+      </secoes>
+    </bloco>
+    <bloco>
+      <id>e8</id>
+      <grupo>principal</grupo>
+      <nome>Armazenagem e distribuição</nome>
+      <resumo>Cadeia do frio e distribuição da polpa até os pontos de venda e os exportadores.</resumo>
+      <secoes>
+        <secao>
+          <titulo>Entradas</titulo>
+          <itens>
+            <item>Polpa embalada e congelada</item>
+            <item>Caixas térmicas, gelo e veículos</item>
+            <item>Energia e mão de obra</item>
+          </itens>
+        </secao>
+        <secao>
+          <titulo>Operações</titulo>
+          <itens>
+            <item>Armazenar refrigerado ou congelado</item>
+            <item>Roteirizar e expedir</item>
+            <item>Transportar em veículo isotérmico ou refrigerado (fluvial, rodoviário e aéreo)</item>
+            <item>Receber no ponto de venda: conferir temperatura e rótulo</item>
+          </itens>
+        </secao>
+        <secao>
+          <titulo>Utensílios</titulo>
+          <itens>
+            <item>Caixas isotérmicas e paletes</item>
+            <item>Registradores de temperatura (data loggers)</item>
+            <item>Termômetro</item>
+            <item>Etiquetas de validade</item>
+          </itens>
+        </secao>
+        <secao>
+          <titulo>Equipamentos</titulo>
+          <itens>
+            <item>Câmara fria e freezers</item>
+            <item>Veículo baú refrigerado ou isotérmico</item>
+            <item>Caixas térmicas e gelo reciclável</item>
+            <item>Contêiner reefer com gerador e registrador de temperatura</item>
+            <item>Paletes e empilhadeira</item>
+          </itens>
+        </secao>
+        <secao>
+          <titulo>Saídas e resíduos</titulo>
+          <itens>
+            <item>Polpa entregue ao varejo, à indústria ou ao exportador</item>
+          </itens>
+        </secao>
+        <secao>
+          <titulo>Atores</titulo>
+          <itens>
+            <item>Distribuidores e transportadores (fluvial, rodoviário e aéreo)</item>
+          </itens>
+          <margem>true</margem>
+        </secao>
+        <secao>
+          <titulo>Pontos críticos</titulo>
+          <itens>
+            <item>Cadeia do frio: temperatura de congelamento de –18 °C ou menos</item>
+            <item>Rastreabilidade e recolhimento</item>
+          </itens>
+          <margem>true</margem>
+        </secao>
+      </secoes>
+    </bloco>
+    <bloco>
+      <id>e9</id>
+      <grupo>principal</grupo>
+      <nome>Varejo, serviços de alimentação e exportação</nome>
+      <resumo>Pontos de venda, açaiterias, mercados institucionais e mercado externo.</resumo>
+      <secoes>
+        <secao>
+          <titulo>Entradas</titulo>
+          <itens>
+            <item>Polpa e derivados</item>
+            <item>Acompanhamentos doces (açaí na tigela): xarope de guaraná, banana, granola</item>
+            <item>Acompanhamentos salgados (preparo tradicional): farinha de tapioca ou de mandioca, peixe, camarão</item>
+            <item>Embalagens de consumo</item>
+            <item>Documentos de exportação</item>
+          </itens>
+        </secao>
+        <secao>
+          <titulo>Operações</titulo>
+          <itens>
+            <item>Estocar em freezers</item>
+            <item>Preparar: açaí batido salgado (o “vinho”), açaí na tigela (doce) e blends</item>
+            <item>Porcionar, atender e entregar (delivery)</item>
+            <item>Vender em feiras, mercados, supermercados, açaiterias e restaurantes</item>
+            <item>Exportar: contêiner reefer, documentação e certificações</item>
+            <item>Descartar e recolher resíduos</item>
+          </itens>
+        </secao>
+        <secao>
+          <titulo>Utensílios</titulo>
+          <itens>
+            <item>Tigelas, copos, potes, colheres e pegadores</item>
+            <item>Recipientes inox para porcionamento</item>
+            <item>Balança</item>
+            <item>Etiquetas de validade</item>
+            <item>Luvas, toucas e panos</item>
+            <item>Dispensadores de acompanhamentos</item>
+            <item>Embalagens para delivery</item>
+          </itens>
+        </secao>
+        <secao>
+          <titulo>Equipamentos</titulo>
+          <itens>
+            <item>Freezers verticais e horizontais; expositores</item>
+            <item>Batedeira ou processador de açaí e liquidificador industrial no ponto de venda</item>
+            <item>Máquina de açaí ou sorveteira</item>
+            <item>Balcão refrigerado</item>
+            <item>Balança e sistema de ponto de venda (PDV e maquininha)</item>
+          </itens>
+        </secao>
+        <secao>
+          <titulo>Saídas e resíduos</titulo>
+          <itens>
+            <item>Açaí pronto para consumo</item>
+            <item>Embalagens de consumo (copos, tigelas e sacos)</item>
+            <item>Sobras e perdas</item>
+            <item>Resíduos orgânicos</item>
+            <item>Informações de venda e de reclamações</item>
+          </itens>
+        </secao>
+        <secao>
+          <titulo>Atores</titulo>
+          <itens>
+            <item>Batedeiras, açaiterias e franquias</item>
+            <item>Feiras, mercados, supermercados e restaurantes</item>
+            <item>Compradores institucionais (PNAE e PAA)</item>
+            <item>Exportadores, tradings e consumidores</item>
+            <item>Fiscalização: vigilância sanitária, PROCON, MAPA e INMETRO</item>
+          </itens>
+          <margem>true</margem>
+        </secao>
+        <secao>
+          <titulo>Pontos críticos</titulo>
+          <itens>
+            <item>Rotulagem e validade</item>
+            <item>Boas práticas de manipulação nos pontos de venda</item>
+            <item>Alergênicos</item>
+            <item>Adulteração (goma, emulsificantes) e informação ao consumidor</item>
+            <item>Exportação: requisitos do país de destino e limites de contaminantes</item>
+          </itens>
+          <margem>true</margem>
+        </secao>
+      </secoes>
+    </bloco>
+    <bloco>
+      <id>e10</id>
+      <grupo>principal</grupo>
+      <nome>Consumo final</nome>
+      <resumo>O preparo tradicional amazônico, consumido salgado com farinha e peixe ou camarão — popularmente chamado de “vinho de açaí” —, ao lado do açaí na tigela (consumo doce, mais recente e urbano) e de blends. Elo ainda pouco detalhado.</resumo>
+      <secoes>
+        <secao>
+          <titulo>Entradas</titulo>
+          <itens>
+            <item>Polpa de açaí (o “vinho”, no preparo tradicional)</item>
+            <item>Acompanhamentos salgados: farinha de tapioca ou de mandioca, peixe, camarão</item>
+            <item>Acompanhamentos doces: granola, banana</item>
+          </itens>
+        </secao>
+        <secao>
+          <titulo>Operações</titulo>
+          <itens>
+            <item>Consumo salgado e tradicional, com farinha e peixe ou camarão</item>
+            <item>Consumo de açaí na tigela (doce) e de blends</item>
+          </itens>
+        </secao>
+        <secao>
+          <titulo>Utensílios</titulo>
+          <itens>
+            <item>Cuia ou tigela, colher e copo</item>
+          </itens>
+        </secao>
+        <secao>
+          <titulo>Equipamentos</titulo>
+          <itens>
+            <item>Geladeira ou freezer doméstico</item>
+          </itens>
+        </secao>
+        <secao>
+          <titulo>Saídas e resíduos</titulo>
+          <itens>
+            <item>Embalagens de consumo e sobras</item>
+          </itens>
+        </secao>
+        <secao>
+          <titulo>Atores</titulo>
+          <itens>
+            <item>Consumidores (domicílios e serviços de alimentação)</item>
+          </itens>
+          <margem>true</margem>
+        </secao>
+        <secao>
+          <titulo>Pontos críticos</titulo>
+          <itens />
+          <margem>true</margem>
+        </secao>
+      </secoes>
+    </bloco>
+    <bloco>
+      <id>a1</id>
+      <grupo>suprimentos</grupo>
+      <nome>Insumos e material genético</nome>
+      <resumo>Viveiros, sementes e mudas, adubos, defensivos e ferramentas que alimentam a produção primária.</resumo>
+      <secoes>
+        <secao>
+          <titulo>Inclui</titulo>
+          <itens>
+            <item>Viveiros e matrizes</item>
+            <item>Sementes e mudas (RNC)</item>
+            <item>Substrato, sacos e tubetes</item>
+            <item>Adubos e corretivos</item>
+            <item>Defensivos registrados</item>
+            <item>Ferramentas e EPIs</item>
+            <item>Água e energia para irrigação</item>
+          </itens>
+        </secao>
+      </secoes>
+    </bloco>
+    <bloco>
+      <id>a2</id>
+      <grupo>circular</grupo>
+      <nome>Caroço</nome>
+      <resumo>Maior fração da massa do fruto; gerado em grande volume nas batedeiras de Macapá e Santana (hoje: coleta paga, olarias e descarte irregular).</resumo>
+      <secoes>
+        <secao>
+          <titulo>Energia</titulo>
+          <itens>
+            <item>Lenha e carvão; briquetes e pellets; caldeiras, fornos e olarias</item>
+            <item>Biogás e biocombustíveis (P&amp;D)</item>
+          </itens>
+        </secao>
+        <secao>
+          <titulo>Agro e ambiental</titulo>
+          <itens>
+            <item>Composto, adubo, substrato, cobertura morta e biochar</item>
+          </itens>
+        </secao>
+        <secao>
+          <titulo>Materiais</titulo>
+          <itens>
+            <item>Artesanato e biojoias; painéis e compósitos; carvão ativado</item>
+          </itens>
+        </secao>
+        <secao>
+          <titulo>Alimentos e ingredientes</titulo>
+          <itens>
+            <item>Grão torrado e moído (“café de açaí”): norma específica no Pará</item>
+            <item>Farinha e extratos (a validar)</item>
+          </itens>
+        </secao>
+        <secao>
+          <titulo>Cosmético e farmacêutico</titulo>
+          <itens>
+            <item>Polifenóis, óleos e extratos (P&amp;D)</item>
+          </itens>
+        </secao>
+        <secao>
+          <titulo>Outros</titulo>
+          <itens>
+            <item>Ração animal (a validar)</item>
+          </itens>
+        </secao>
+        <secao>
+          <titulo>Equipamentos (caroço, fibras e efluentes)</titulo>
+          <itens>
+            <item>Peneiras e classificadores; trituradores e moinho de martelo</item>
+            <item>Secador (estufa ou solar) e silos</item>
+            <item>Briquetadeira ou peletizadora; forno carbonizador; caldeira de biomassa</item>
+            <item>Composteira, leiras e revolvedor; biodigestor</item>
+            <item>Torrefador, moinho e embaladora (grão torrado e moído)</item>
+            <item>Prensa e extrusora; bancada de artesanato e acabamento</item>
+            <item>Balança, carrinhos, big bags, caçambas e caminhão de coleta</item>
+            <item>Decantador, filtro anaeróbio e ETE compacta</item>
+          </itens>
+        </secao>
+        <secao>
+          <titulo>Atores e mercados</titulo>
+          <itens>
+            <item>Batedeiras e agroindústrias (geradoras de caroço)</item>
+            <item>Coletores, olarias, cerâmicas e indústrias de biomassa e energia</item>
+            <item>Artesãos e cooperativas de biojoias; empreendedores de bioeconomia</item>
+            <item>UNIFAP, IEPA, IFAP e Embrapa (P&amp;D)</item>
+            <item>Prefeituras (Macapá e Santana): programa de coleta</item>
+            <item>Indústrias de alimentos, cosméticos e nutracêuticos; exportadores</item>
+          </itens>
+          <margem>true</margem>
+        </secao>
+        <secao>
+          <titulo>Pontos críticos</titulo>
+          <itens>
+            <item>Volume de caroço e descarte irregular (vias públicas, terrenos e corpos d'água)</item>
+            <item>Umidade elevada: fermentação, odor e vetores; necessidade de secagem</item>
+            <item>Logística de coleta e transbordo até o ponto de uso</item>
+            <item>Segurança sanitária de coprodutos usados como alimento</item>
+            <item>Emissões e queima em olarias; efluentes</item>
+            <item>Acesso ao patrimônio genético e a conhecimento tradicional em derivados (repartição de benefícios)</item>
+            <item>Rotulagem e alegações de saúde</item>
+          </itens>
+          <margem>true</margem>
+        </secao>
+      </secoes>
+    </bloco>
+    <bloco>
+      <id>a3</id>
+      <grupo>circular</grupo>
+      <nome>Fibras, engaço e biomassa</nome>
+      <resumo />
+      <secoes>
+        <secao>
+          <titulo>Usos e destinos</titulo>
+          <itens>
+            <item>Ráquis e engaço dos cachos: cobertura do solo, compostagem, artesanato (cestaria) e energia</item>
+            <item>Folhas e estipes do manejo: cobertura, construção rural e artesanato</item>
+            <item>Borra das peneiras e sedimentos das caixas de decantação: compostagem</item>
+            <item>Lodo de estação de tratamento: destinação conforme a legislação</item>
+            <item>Sobras vegetais de higienização e catação</item>
+          </itens>
+        </secao>
+      </secoes>
+    </bloco>
+    <bloco>
+      <id>a4</id>
+      <grupo>circular</grupo>
+      <nome>Efluentes e embalagens</nome>
+      <resumo />
+      <secoes>
+        <secao>
+          <titulo>Efluentes (elos 5 e 6)</titulo>
+          <itens>
+            <item>Água de lavagem (com cloro) e de despolpamento: alta carga orgânica</item>
+            <item>Gradeamento, caixa de gordura ou decantador, filtro anaeróbio e sumidouro, ETE compacta; reúso quando possível</item>
+            <item>Lançamento somente dentro dos padrões (CONAMA 430/2011) e com licença</item>
+          </itens>
+        </secao>
+        <secao>
+          <titulo>Embalagens e rejeitos</titulo>
+          <itens>
+            <item>Sacos, potes, baldes, caixas de papelão e filmes</item>
+            <item>Coleta seletiva e logística reversa; rejeitos para aterro sanitário</item>
+            <item>Embalagens de saneantes: retorno ao fornecedor ou coleta específica</item>
+          </itens>
+        </secao>
+      </secoes>
+    </bloco>
+    <bloco>
+      <id>a5</id>
+      <grupo>circular</grupo>
+      <nome>Produtos do açaizal</nome>
+      <resumo>Cada produto tem cadeia e normas próprias.</resumo>
+      <secoes>
+        <secao>
+          <titulo>Produtos</titulo>
+          <itens>
+            <item>Palmito (estipes excedentes): corte, cozimento e conserva; exige licença ou declaração ambiental</item>
+            <item>Mel (apicultura no açaizal); pesca e camarão de várzea</item>
+            <item>Frutas e cacau em sistemas agroflorestais</item>
+            <item>Madeira e produtos não madeireiros; artesanato</item>
+            <item>Sementes e mudas (viveiros)</item>
+            <item>Turismo de base comunitária</item>
+            <item>Serviços ambientais (carbono e PSA)</item>
+          </itens>
+        </secao>
+      </secoes>
+    </bloco>
+    <bloco>
+      <id>a6</id>
+      <grupo>circular</grupo>
+      <nome>Derivados da polpa</nome>
+      <resumo />
+      <secoes>
+        <secao>
+          <titulo>Derivados</titulo>
+          <itens>
+            <item>Açaí clarificado (por microfiltração) e açaí desidratado — processos documentados pela Embrapa; a IN SDA 37/2018 define “açaí” pelo % de sólidos totais, sem citar essas variantes por nome</item>
+            <item>Pó liofilizado ou atomizado; extratos e corantes (antocianinas)</item>
+            <item>Sorvetes, picolés, blends e “mix” (guaraná, doce de leite, granola e outras frutas); bebidas e licores</item>
+            <item>Vinho de açaí fermentado: bebida alcoólica emergente (~12% de álcool), em pesquisa pela Embrapa e produtores no Amapá, Pará e Acre — distinta da polpa tradicional, também apelidada de “vinho”; a Lei 7.678/1988 reserva “vinho” à bebida de uva, o que mantém o nome controverso</item>
+            <item>Geleias, barras, snacks e fruta desidratada</item>
+            <item>Cosméticos (óleo e extratos); suplementos alimentares e cápsulas</item>
+            <item>Ingrediente industrial e exportação</item>
+          </itens>
+        </secao>
+        <secao>
+          <titulo>Equipamentos</titulo>
+          <itens>
+            <item>Liofilizador; secador por atomização (spray dryer)</item>
+            <item>Homogeneizador e moinho coloidal; centrífuga ou microfiltração (clarificação)</item>
+            <item>Evaporador e concentrador; extratores e reatores (antocianinas e óleos)</item>
+            <item>Produtora de sorvetes e túnel de congelamento</item>
+            <item>Envasadora, rotuladora e seladora; pasteurizador ou autoclave para bebidas</item>
+            <item>Câmaras frias</item>
+            <item>Laboratório de P&amp;D e controle (HPLC, espectrofotômetro, estufa e mufla)</item>
+          </itens>
+        </secao>
+      </secoes>
+    </bloco>
+    <bloco>
+      <id>p1</id>
+      <grupo>auxiliar</grupo>
+      <nome>Logística e transporte</nome>
+      <resumo>Como o fruto e a polpa se movem: modais, infraestrutura e documentos.</resumo>
+      <secoes>
+        <secao>
+          <titulo>Modais</titulo>
+          <itens>
+            <item>Fluvial: canoa, rabeta, voadeira, barco regional e balsa (ilhas, Macapá, Santana e rota para Belém)</item>
+            <item>Rodoviário: BR-156; caminhonete, caminhão baú ou refrigerado e moto</item>
+            <item>Aéreo: carga</item>
+            <item>Portuário: trapiches, rampas e Porto de Santana</item>
+          </itens>
+        </secao>
+        <secao>
+          <titulo>Infraestrutura</titulo>
+          <itens>
+            <item>Armazéns, câmaras frias, terminais e feiras</item>
+            <item>Contêiner reefer, paletes e empilhadeiras</item>
+          </itens>
+        </secao>
+        <secao>
+          <titulo>Documentos</titulo>
+          <itens>
+            <item>NF-e ou NFA-e, CT-e e MDF-e; guia de trânsito quando exigida</item>
+          </itens>
+        </secao>
+      </secoes>
+    </bloco>
+    <bloco>
+      <id>p2</id>
+      <grupo>suprimentos</grupo>
+      <nome>Energia, água e utilidades</nome>
+      <resumo>Energia, água potável, esgoto, calor e frio.</resumo>
+      <secoes>
+        <secao>
+          <titulo>Inclui</titulo>
+          <itens>
+            <item>Energia: rede da concessionária, geradores a diesel, sistemas solares em comunidades isoladas e nobreaks</item>
+            <item>Água: rede pública, poços, caixas d'água tampadas, cloradores, filtros e análises de potabilidade</item>
+            <item>Esgoto: fossa séptica, filtro e sumidouro; ETE compacta</item>
+            <item>Calor: gás, lenha, biomassa (caroço) e resistência elétrica</item>
+            <item>Frio: compressores, câmaras, freezers e fábrica de gelo</item>
+            <item>Combustíveis e lubrificantes (embarcações e geradores)</item>
+            <item>Comunicação: celular, internet e rádio</item>
+          </itens>
+        </secao>
+      </secoes>
+    </bloco>
+    <bloco>
+      <id>p3</id>
+      <grupo>suprimentos</grupo>
+      <nome>Máquinas e insumos</nome>
+      <resumo>Fornecedores de equipamentos, embalagens, saneantes e serviços técnicos.</resumo>
+      <secoes>
+        <secao>
+          <titulo>Inclui</titulo>
+          <itens>
+            <item>Metalúrgicas de aço inox (Belém e Macapá): bacias, mesas, tanques e despolpadeiras</item>
+            <item>Refrigeração e assistência técnica (freezers e câmaras)</item>
+            <item>Motores, bombas, quadros elétricos e oficinas</item>
+            <item>Embalagens: sacos, potes, baldes, caixas e filmes</item>
+            <item>Gráficas: rótulos, etiquetas e lacres</item>
+            <item>Saneantes: hipoclorito, detergentes e sanitizantes</item>
+            <item>EPIs, uniformes e descartáveis</item>
+            <item>Calibração e aferição (balanças e termômetros)</item>
+            <item>Controle integrado de pragas e vetores</item>
+          </itens>
+        </secao>
+      </secoes>
+    </bloco>
+    <bloco>
+      <id>p4</id>
+      <grupo>circular</grupo>
+      <nome>Mão de obra e organização</nome>
+      <resumo>Quem trabalha na cadeia e como se organiza.</resumo>
+      <secoes>
+        <secao>
+          <titulo>Inclui</titulo>
+          <itens>
+            <item>Peconheiros e apanhadores, debulhadores, barqueiros e carregadores</item>
+            <item>Batedores(as), auxiliares, motoristas e entregadores</item>
+            <item>Responsáveis técnicos (engenharia de alimentos, nutrição, química e agronomia), com registro em conselho</item>
+            <item>Cooperativas, associações e sindicatos</item>
+            <item>Comunidades tradicionais e associações locais (ex.: ACTB, Bailique)</item>
+            <item>Saúde e segurança: ASO, vacinação e treinamento de boas práticas</item>
+            <item>Educação e capacitação continuada</item>
+          </itens>
+        </secao>
+      </secoes>
+    </bloco>
+    <bloco>
+      <id>p5</id>
+      <grupo>auxiliar</grupo>
+      <nome>ATER, P&amp;D e capacitação</nome>
+      <resumo>Assistência técnica, pesquisa e formação.</resumo>
+      <secoes>
+        <secao>
+          <titulo>Inclui</titulo>
+          <itens>
+            <item>ATER: RURAP</item>
+            <item>Pesquisa: Embrapa Amapá, IEPA, UNIFAP, UEAP e IFAP</item>
+            <item>Capacitação: SEBRAE-AP, SENAR e SENAI</item>
+            <item>Temas: manejo do açaizal, choque térmico e BPF, planejamento de batedeiras, coprodutos e bioeconomia</item>
+            <item>Cartilhas e manuais (ex.: “Planejando batedeiras de açaí”)</item>
+            <item>Unidades demonstrativas; cooperação internacional</item>
+          </itens>
+        </secao>
+      </secoes>
+      <sistemas>
+        <sistema>educacional</sistema>
+      </sistemas>
+    </bloco>
+    <bloco>
+      <id>p6</id>
+      <grupo>auxiliar</grupo>
+      <nome>Laboratórios, qualidade e certificação</nome>
+      <resumo>Análises, programas de qualidade, selos e auditorias.</resumo>
+      <secoes>
+        <secao>
+          <titulo>Inclui</titulo>
+          <itens>
+            <item>LACEN-AP (saúde pública); laboratórios de universidades e institutos</item>
+            <item>Análises microbiológicas (coliformes, Salmonella), físico-químicas (sólidos totais, pH e acidez), contaminantes e antocianinas</item>
+            <item>Programas de qualidade: BPF, POP e APPCC; ISO 22000 (agroindústrias)</item>
+            <item>Selos e certificações: FSC, orgânico, Selo de Qualidade do Açaí (Lei 1.914/2015) e IG Açaí do Bailique</item>
+            <item>Auditorias e inspeções: vigilância sanitária, DIAGRO e MAPA</item>
+            <item>Calibração, materiais de referência e ensaios de proficiência</item>
+            <item>Amostragem oficial e controle de fraude (goma e emulsificantes)</item>
+          </itens>
+        </secao>
+      </secoes>
+    </bloco>
+    <bloco>
+      <id>p7</id>
+      <grupo>circular</grupo>
+      <nome>Crédito, seguro e fomento</nome>
+      <resumo>Financiamento, seguro, preços mínimos e regimes tributários.</resumo>
+      <secoes>
+        <secao>
+          <titulo>Inclui</titulo>
+          <itens>
+            <item>Crédito rural: Pronaf, FNO (Basa), Banco do Brasil, Caixa e AFAP</item>
+            <item>Seguro e garantia: Proagro, seguro rural e ZARC do açaí</item>
+            <item>Preços mínimos: PGPM</item>
+            <item>Fomento e editais: Fundo Amazônia, BNDES e fundações de amparo à pesquisa</item>
+            <item>Regimes: MEI, Simples Nacional e cooperativas</item>
+            <item>Assessoria contábil e tributária</item>
+            <item>Meios de pagamento: PIX e maquininhas</item>
+          </itens>
+        </secao>
+      </secoes>
+    </bloco>
+    <bloco>
+      <id>p8</id>
+      <grupo>circular</grupo>
+      <nome>Mercados, compras públicas e TI</nome>
+      <resumo>Canais de venda, compras institucionais e rastreabilidade.</resumo>
+      <secoes>
+        <secao>
+          <titulo>Inclui</titulo>
+          <itens>
+            <item>PNAE e PAA (mercados institucionais)</item>
+            <item>Feiras, supermercados, açaiterias, franquias, delivery e e-commerce</item>
+            <item>Exportadores e tradings; contêiner reefer</item>
+            <item>Rastreabilidade: CAR, cadastro do produtor, NF-e, lote e data; SIPEAGRO</item>
+            <item>Marca e origem: IG Açaí do Bailique; açaí como fruta nacional (Lei 15.330/2026)</item>
+            <item>Informação de mercado: preços, safra e entressafra</item>
+            <item>Marketing, design de embalagem e mídia</item>
+          </itens>
+        </secao>
+      </secoes>
+    </bloco>
+    <bloco>
+      <id>i1</id>
+      <grupo>institucional</grupo>
+      <nome>MAPA (SFA-AP)</nome>
+      <resumo />
+      <secoes>
+        <secao>
+          <titulo>Atribuições</titulo>
+          <itens>
+            <item>Bebidas (polpa e açaí): registro de estabelecimento e de produto, padrões de identidade e qualidade e fiscalização</item>
+            <item>Orgânicos, sementes e mudas</item>
+            <item>ZARC e crédito rural</item>
+          </itens>
+        </secao>
+      </secoes>
+      <sistemas>
+        <sistema>normas</sistema>
+      </sistemas>
+    </bloco>
+    <bloco>
+      <id>i2</id>
+      <grupo>institucional</grupo>
+      <nome>Anvisa e SNVS</nome>
+      <resumo />
+      <secoes>
+        <secao>
+          <titulo>Atribuições</titulo>
+          <itens>
+            <item>Boas práticas, padrões microbiológicos, contaminantes, rotulagem e materiais em contato com alimentos</item>
+            <item>Ministério da Saúde: vigilância da doença de Chagas de transmissão oral</item>
+          </itens>
+        </secao>
+      </secoes>
+      <sistemas>
+        <sistema>sanitario</sistema>
+      </sistemas>
+    </bloco>
+    <bloco>
+      <id>i3</id>
+      <grupo>institucional</grupo>
+      <nome>Vigilância sanitária</nome>
+      <resumo />
+      <secoes>
+        <secao>
+          <titulo>Atribuições</titulo>
+          <itens>
+            <item>SVS-GEA e SMVS de Macapá: cadastro de batedores, alvará ou licença sanitária, inspeção e interdição</item>
+            <item>LACEN-AP: análises de amostras</item>
+          </itens>
+        </secao>
+      </secoes>
+      <sistemas>
+        <sistema>sanitario</sistema>
+      </sistemas>
+    </bloco>
+    <bloco>
+      <id>i4</id>
+      <grupo>institucional</grupo>
+      <nome>DIAGRO-AP e serviços de inspeção</nome>
+      <resumo />
+      <secoes>
+        <secao>
+          <titulo>Atribuições</titulo>
+          <itens>
+            <item>SIE-AP: polpa de fruta artesanal e outros produtos de origem vegetal</item>
+            <item>Defesa sanitária vegetal</item>
+            <item>SIM de Macapá (Lei 2.532/2021)</item>
+          </itens>
+        </secao>
+      </secoes>
+      <sistemas>
+        <sistema>normas</sistema>
+        <sistema>sanitario</sistema>
+      </sistemas>
+    </bloco>
+    <bloco>
+      <id>i5</id>
+      <grupo>institucional</grupo>
+      <nome>Meio ambiente e território</nome>
+      <resumo />
+      <secoes>
+        <secao>
+          <titulo>Atribuições</titulo>
+          <itens>
+            <item>SEMA-AP, IBAMA, ICMBio, INCRA e SPU</item>
+            <item>Manejo do açaizal, licenciamento, RESEX, RDS e PAE, várzeas e CAR</item>
+          </itens>
+        </secao>
+      </secoes>
+      <sistemas>
+        <sistema>ambiental</sistema>
+      </sistemas>
+    </bloco>
+    <bloco>
+      <id>i6</id>
+      <grupo>institucional</grupo>
+      <nome>Fiscal, trabalho e propriedade intelectual</nome>
+      <resumo />
+      <secoes>
+        <secao>
+          <titulo>Atribuições</titulo>
+          <itens>
+            <item>SEFAZ e Receita</item>
+            <item>MTE (NR-31, NR-35 e NR-12)</item>
+            <item>INMETRO e PROCON-AP</item>
+            <item>INPI (IG Açaí do Bailique)</item>
+            <item>Capitania dos Portos (embarcações)</item>
+          </itens>
+        </secao>
+      </secoes>
+      <sistemas>
+        <sistema>tributario</sistema>
+        <sistema>trabalhista</sistema>
+      </sistemas>
+    </bloco>
+  </blocos>
+  <normas>
+    <norma>
+      <esfera>Federal</esfera>
+      <titulo>Lei 8.918/1994</titulo>
+      <resumo>Padronização, registro e fiscalização de bebidas; abriga polpa e suco de fruta. Revogação parcial confirmada: o caput do Art. 9º foi revogado pela Lei 14.515/2022 (o restante da lei segue vigente).</resumo>
+      <elos>
+        <elo>e6</elo>
+        <elo>e7</elo>
+      </elos>
+      <status>ok</status>
+      <fonte>https://www.planalto.gov.br/ccivil_03/leis/l8918.htm</fonte>
+    </norma>
+    <norma>
+      <esfera>Federal</esfera>
+      <titulo>Decreto 6.871/2009</titulo>
+      <resumo>CONFIRMADO REVOGADO pelo Decreto 12.709/2025 (a própria página do Planalto traz o aviso "Revogado pelo Decreto nº 12.709, de 2025"). Mantido aqui como registro histórico: regulamentava a Lei 8.918/1994 (registro, padrões e fiscalização de bebidas); o Decreto 12.709/2025 assumiu esse papel — ver entrada própria.</resumo>
+      <elos>
+        <elo>e6</elo>
+        <elo>e7</elo>
+      </elos>
+      <status>conferir</status>
+      <fonte>https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2009/decreto/d6871.htm</fonte>
+    </norma>
+    <norma>
+      <esfera>Federal</esfera>
+      <titulo>Decreto 12.709/2025</titulo>
+      <resumo>Regulamenta a fiscalização de produtos de origem vegetal em geral (classificação, rotulagem, autocontrole, rastreabilidade); substituiu o Decreto 6.871/2009 como regulamento da Lei 8.918/1994 (registro e fiscalização de bebidas, onde se enquadra a polpa). Também regulamenta a Lei 7.678/1988 (nome "vinho"), com subseção própria sobre vinho e derivados da uva (arts. 92-94).</resumo>
+      <elos>
+        <elo>e6</elo>
+        <elo>e7</elo>
+      </elos>
+      <status>ok</status>
+      <fonte>https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/decreto/d12709.htm</fonte>
+    </norma>
+    <norma>
+      <esfera>Federal</esfera>
+      <titulo>IN MAPA 49/2018</titulo>
+      <resumo>Padrões de identidade e qualidade de suco e polpa de fruta.</resumo>
+      <elos>
+        <elo>e6</elo>
+        <elo>e7</elo>
+      </elos>
+      <status>ok</status>
+      <fonte>https://www.gov.br/agricultura/pt-br/assuntos/sanidade-animal-e-vegetal/saude-animal/programas-de-saude-animal/pnsa/imagens/INSTRUONORMATIVAN49DE29DEOUTUBRODE2018.pdf/view</fonte>
+    </norma>
+    <norma>
+      <esfera>Federal</esfera>
+      <titulo>IN SDA 37/2018</titulo>
+      <resumo>Parâmetros analíticos de suco e polpa; confirmado: teor mínimo de sólidos totais do açaí é 8% (item 6.3.1.1 do regulamento técnico).</resumo>
+      <elos>
+        <elo>e6</elo>
+        <elo>e7</elo>
+      </elos>
+      <status>ok</status>
+      <fonte>https://www.in.gov.br/materia/-/asset_publisher/Kujrw0TZC2Mb/content/id/44304988</fonte>
+    </norma>
+    <norma>
+      <esfera>Federal</esfera>
+      <titulo>IN MAPA 72/2018</titulo>
+      <resumo>Registro de estabelecimentos e produtos de bebidas (Sipeagro).</resumo>
+      <elos>
+        <elo>e6</elo>
+        <elo>e7</elo>
+      </elos>
+      <status>ok</status>
+      <fonte>https://www.in.gov.br/materia/-/asset_publisher/Kujrw0TZC2Mb/content/id/42586576/do1-2018-09-27-instrucao-normativa-n-72-de-26-de-setembro-de-2018-42586558</fonte>
+    </norma>
+    <norma>
+      <esfera>Federal</esfera>
+      <titulo>Lei 13.648/2018</titulo>
+      <resumo>Polpa e suco artesanais em estabelecimento familiar rural.</resumo>
+      <elos>
+        <elo>e6</elo>
+      </elos>
+      <status>ok</status>
+      <fonte>https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13648.htm</fonte>
+    </norma>
+    <norma>
+      <esfera>Federal</esfera>
+      <titulo>Decreto 10.026/2019</titulo>
+      <resumo>Regulamenta a Lei 13.648/2018; registro do estabelecimento e da polpa pelo Sipeagro. Revogação parcial confirmada: Arts. 32, 33, 43 e 44 (e parágrafos únicos) revogados pelo Decreto 12.502/2025 — ainda não verifiquei se essas são as partes do decreto que tratam de polpa especificamente ou de outra categoria de agroindústria rural regulada pelo mesmo decreto.</resumo>
+      <elos>
+        <elo>e6</elo>
+      </elos>
+      <status>ok</status>
+      <fonte>https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2019/decreto/d10026.htm</fonte>
+    </norma>
+    <norma>
+      <esfera>Federal</esfera>
+      <titulo>RDC 216/2004</titulo>
+      <resumo>Boas práticas em serviços de alimentação (batedeiras e açaiterias).</resumo>
+      <elos>
+        <elo>e5</elo>
+        <elo>e6</elo>
+        <elo>e9</elo>
+      </elos>
+      <status>ok</status>
+      <fonte>https://bvsms.saude.gov.br/bvs/saudelegis/anvisa/2004/res0216_15_09_2004.html</fonte>
+    </norma>
+    <norma>
+      <esfera>Federal</esfera>
+      <titulo>RDC 275/2002</titulo>
+      <resumo>POPs e lista de verificação de BPF em estabelecimentos produtores de alimentos. Sinal de alerta: na fonte oficial (bvsms), a ementa, os Arts. 1º-7º e o Anexo I aparecem em texto riscado (tachado) — exatamente o padrão que costuma indicar revogação — mas não achei, numa busca rápida, qual norma posterior fez isso nem a data. A conferir com mais cuidado.</resumo>
+      <elos>
+        <elo>e5</elo>
+        <elo>e6</elo>
+        <elo>e7</elo>
+      </elos>
+      <status>conferir</status>
+      <fonte>https://bvsms.saude.gov.br/bvs/saudelegis/anvisa/2002/rdc0275_21_10_2002.html</fonte>
+    </norma>
+    <norma>
+      <esfera>Federal</esfera>
+      <titulo>Portaria SVS/MS 326/1997</titulo>
+      <resumo>Condições higiênico-sanitárias e BPF em estabelecimentos produtores de alimentos.</resumo>
+      <elos>
+        <elo>e5</elo>
+        <elo>e6</elo>
+        <elo>e7</elo>
+      </elos>
+      <status>ok</status>
+      <fonte>https://www.gov.br/agricultura/pt-br/assuntos/inspecao/produtos-vegetal/legislacao-programas-nacionais-e-seguranca-dos-alimentos-1/legislacao/legislacao-vinhos-e-bebidas/portaria-no-326-de-30-de-julho-de-1997.pdf/view</fonte>
+    </norma>
+    <norma>
+      <esfera>Federal</esfera>
+      <titulo>RDC 724/2022 e IN 161/2022</titulo>
+      <resumo>Padrões microbiológicos dos alimentos (revisão da RDC 331/2019); confirmado — a IN 161 foi alterada pela IN 313/2024, mas especificamente para produtos cárneos (foodsafetybrazil.org), o que não parece afetar polpa/suco de fruta.</resumo>
+      <elos>
+        <elo>e6</elo>
+        <elo>e7</elo>
+        <elo>e8</elo>
+        <elo>e9</elo>
+      </elos>
+      <status>ok</status>
+      <fonte>https://anvisalegis.datalegis.net/action/ActionDatalegis.php?acao=abrirTextoAto&amp;link=S&amp;tipo=INM&amp;numeroAto=00000161&amp;seqAto=000&amp;valorAno=2022&amp;orgao=ANVISA/MS&amp;cod_modulo=310&amp;cod_menu=9431</fonte>
+    </norma>
+    <norma>
+      <esfera>Federal</esfera>
+      <titulo>RDC 722/2022 e IN 160/2022</titulo>
+      <resumo>Limites máximos tolerados de contaminantes em alimentos.</resumo>
+      <elos>
+        <elo>e6</elo>
+        <elo>e7</elo>
+        <elo>e8</elo>
+      </elos>
+      <status>ok</status>
+      <fonte>https://anvisalegis.datalegis.net/action/ActionDatalegis.php?acao=abrirTextoAto&amp;link=S&amp;tipo=INM&amp;numeroAto=00000160&amp;seqAto=000&amp;valorAno=2022&amp;orgao=ANVISA/MS&amp;cod_modulo=310&amp;cod_menu=9431</fonte>
+    </norma>
+    <norma>
+      <esfera>Federal</esfera>
+      <titulo>RDC 727/2022</titulo>
+      <resumo>Rotulagem de alimentos embalados; consolidou, sem alteração de mérito, oito normas anteriores — entre elas a RDC 26/2015 (alergênicos), hoje revogada e coberta pelo Anexo III.</resumo>
+      <elos>
+        <elo>e7</elo>
+        <elo>e8</elo>
+        <elo>e9</elo>
+      </elos>
+      <status>ok</status>
+      <fonte>https://anvisalegis.datalegis.net/action/ActionDatalegis.php?acao=abrirTextoAto&amp;link=S&amp;tipo=RDC&amp;numeroAto=00000727&amp;seqAto=002&amp;valorAno=2022&amp;orgao=RDC/DC/ANVISA/MS&amp;cod_modulo=310&amp;cod_menu=9431</fonte>
+    </norma>
+    <norma>
+      <esfera>Federal</esfera>
+      <titulo>RDC 429/2020 e IN 75/2020</titulo>
+      <resumo>Rotulagem nutricional; convive com a RDC 727/2022, que remete a ela para a parte nutricional.</resumo>
+      <elos>
+        <elo>e7</elo>
+        <elo>e8</elo>
+        <elo>e9</elo>
+      </elos>
+      <status>ok</status>
+      <fonte>https://anvisalegis.datalegis.net/action/ActionDatalegis.php?acao=abrirTextoAto&amp;link=S&amp;tipo=RDC&amp;numeroAto=00000429&amp;seqAto=000&amp;valorAno=2020&amp;orgao=RDC/DC/ANVISA/MS&amp;cod_modulo=310&amp;cod_menu=9431</fonte>
+    </norma>
+    <norma>
+      <esfera>Federal</esfera>
+      <titulo>Portaria GM/MS 888/2021</titulo>
+      <resumo>Potabilidade da água para consumo humano (altera o Anexo XX da Portaria de Consolidação 5/2017).</resumo>
+      <elos>
+        <elo>e5</elo>
+        <elo>e6</elo>
+      </elos>
+      <status>ok</status>
+      <fonte>https://saude.mt.gov.br/documents/1288557/2957837/Portaria+GM+MS+888.pdf</fonte>
+    </norma>
+    <norma>
+      <esfera>Federal</esfera>
+      <titulo>RDC 91/2001</titulo>
+      <resumo>Critérios gerais e classificação de materiais para embalagens e equipamentos em contato com alimentos; materiais específicos (plásticos, metais, vidro) têm normas próprias adicionais.</resumo>
+      <elos>
+        <elo>e5</elo>
+        <elo>e6</elo>
+        <elo>e7</elo>
+      </elos>
+      <status>ok</status>
+      <fonte>https://faolex.fao.org/docs/pdf/bra37241.pdf</fonte>
+    </norma>
+    <norma>
+      <esfera>Federal</esfera>
+      <titulo>RDC 243/2018</titulo>
+      <resumo>Suplementos alimentares (derivados da polpa).</resumo>
+      <elos>
+        <elo>auxiliar</elo>
+      </elos>
+      <status>ok</status>
+      <fonte>https://www.gov.br/anvisa/pt-br/centraisdeconteudo/publicacoes/alimentos/rdc-243-2018-ingles.pdf</fonte>
+    </norma>
+    <norma>
+      <esfera>Federal</esfera>
+      <titulo>RDC 713/2022</titulo>
+      <resumo>Requisitos sanitários dos gelados comestíveis e dos preparados para gelados comestíveis (sorvetes e picolés de açaí).</resumo>
+      <elos>
+        <elo>auxiliar</elo>
+      </elos>
+      <status>ok</status>
+      <fonte />
+    </norma>
+    <norma>
+      <esfera>Federal</esfera>
+      <titulo>Lei 10.711/2003</titulo>
+      <resumo>Sistema Nacional de Sementes e Mudas; cultivares no RNC. Revogação parcial confirmada: Art. 42 e Art. 43, incisos I-VI (penalidades), revogados pela Lei 14.515/2022 — não afeta o registro de cultivares em si.</resumo>
+      <elos>
+        <elo>e1</elo>
+      </elos>
+      <status>ok</status>
+      <fonte>https://www.planalto.gov.br/ccivil_03/leis/2003/l10.711.htm</fonte>
+    </norma>
+    <norma>
+      <esfera>Federal</esfera>
+      <titulo>Decreto 10.586/2020</titulo>
+      <resumo>Regulamenta a Lei 10.711/2003.</resumo>
+      <elos>
+        <elo>e1</elo>
+      </elos>
+      <status>ok</status>
+      <fonte>http://www.planalto.gov.br/ccivil_03/_Ato2019-2022/2020/Decreto/D10586.htm</fonte>
+    </norma>
+    <norma>
+      <esfera>Federal</esfera>
+      <titulo>Lei 14.785/2023</titulo>
+      <resumo>Nova lei de agrotóxicos.</resumo>
+      <elos>
+        <elo>e1</elo>
+      </elos>
+      <status>ok</status>
+      <fonte>https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/lei/l14785.htm</fonte>
+    </norma>
+    <norma>
+      <esfera>Federal</esfera>
+      <titulo>Lei 10.831/2003</titulo>
+      <resumo>Agricultura orgânica. Revogação parcial confirmada: Art. 6º (sanções administrativas) revogado pela Lei 14.515/2022 — não afeta as regras substantivas de produção orgânica.</resumo>
+      <elos>
+        <elo>e1</elo>
+      </elos>
+      <status>ok</status>
+      <fonte>https://www.planalto.gov.br/ccivil_03/leis/2003/l10.831.htm</fonte>
+    </norma>
+    <norma>
+      <esfera>Federal</esfera>
+      <titulo>Portaria MAPA 52/2021</titulo>
+      <resumo>Regulamento técnico dos sistemas orgânicos de produção; alterada pela Portaria MAPA 404/2022.</resumo>
+      <elos>
+        <elo>e1</elo>
+      </elos>
+      <status>ok</status>
+      <fonte />
+    </norma>
+    <norma>
+      <esfera>Federal</esfera>
+      <titulo>Portaria SPA/MAPA 5/2024</titulo>
+      <resumo>Zoneamento agrícola de risco climático do açaí (cultivo irrigado).</resumo>
+      <elos>
+        <elo>e1</elo>
+        <elo>apoio</elo>
+      </elos>
+      <status>ok</status>
+      <fonte />
+    </norma>
+    <norma>
+      <esfera>Federal</esfera>
+      <titulo>Lei 11.326/2006 e Decreto 9.064/2017</titulo>
+      <resumo>Agricultura familiar e sua regulamentação.</resumo>
+      <elos>
+        <elo>e1</elo>
+        <elo>e6</elo>
+        <elo>apoio</elo>
+      </elos>
+      <status>ok</status>
+      <fonte />
+    </norma>
+    <norma>
+      <esfera>Federal</esfera>
+      <titulo>Lei 11.947/2009</titulo>
+      <resumo>PNAE: compras da agricultura familiar para a alimentação escolar. Achado: o Art. 14 (percentual mínimo de compra da agricultura familiar) foi alterado por leis de 2023-2025 — o mínimo aparece como 30% numa versão e 45% noutra do texto consolidado; não confirmei qual vigora hoje.</resumo>
+      <elos>
+        <elo>e9</elo>
+        <elo>apoio</elo>
+      </elos>
+      <status>ok</status>
+      <fonte>https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2009/lei/l11947.htm</fonte>
+    </norma>
+    <norma>
+      <esfera>Federal</esfera>
+      <titulo>Lei 14.628/2023</titulo>
+      <resumo>PAA: Programa de Aquisição de Alimentos.</resumo>
+      <elos>
+        <elo>e9</elo>
+        <elo>apoio</elo>
+      </elos>
+      <status>ok</status>
+      <fonte>https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/lei/l14628.htm</fonte>
+    </norma>
+    <norma>
+      <esfera>Federal</esfera>
+      <titulo>LC 123/2006</titulo>
+      <resumo>Simples Nacional e MEI.</resumo>
+      <elos>
+        <elo>e6</elo>
+        <elo>e9</elo>
+        <elo>apoio</elo>
+      </elos>
+      <status>ok</status>
+      <fonte>https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp123.htm</fonte>
+    </norma>
+    <norma>
+      <esfera>Federal</esfera>
+      <titulo>Lei 5.764/1971</titulo>
+      <resumo>Política Nacional de Cooperativismo.</resumo>
+      <elos>
+        <elo>apoio</elo>
+      </elos>
+      <status>ok</status>
+      <fonte>https://www.planalto.gov.br/ccivil_03/leis/l5764.htm</fonte>
+    </norma>
+    <norma>
+      <esfera>Federal</esfera>
+      <titulo>Lei 12.651/2012</titulo>
+      <resumo>Código Florestal; a IN SEMA-AP 1/2024 trata o manejo de açaí em várzea como atividade de baixo impacto.</resumo>
+      <elos>
+        <elo>e1</elo>
+      </elos>
+      <status>ok</status>
+      <fonte>https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2012/lei/l12651.htm</fonte>
+    </norma>
+    <norma>
+      <esfera>Federal</esfera>
+      <titulo>Lei 15.190/2025</titulo>
+      <resumo>Lei Geral do Licenciamento Ambiental, em vigor desde 4/2/2026 (ADIs 7913, 7916 e 7919 no STF); a Lei 15.300/2025 cria a Licença Ambiental Especial.</resumo>
+      <elos>
+        <elo>e1</elo>
+        <elo>e5</elo>
+        <elo>e6</elo>
+        <elo>auxiliar</elo>
+      </elos>
+      <status>ok</status>
+      <fonte />
+    </norma>
+    <norma>
+      <esfera>Federal</esfera>
+      <titulo>Lei 9.985/2000</titulo>
+      <resumo>SNUC: RESEX, RDS e florestas nacionais.</resumo>
+      <elos>
+        <elo>e1</elo>
+      </elos>
+      <status>ok</status>
+      <fonte>https://www.planalto.gov.br/ccivil_03/leis/l9985.htm</fonte>
+    </norma>
+    <norma>
+      <esfera>Federal</esfera>
+      <titulo>Lei 11.284/2006</titulo>
+      <resumo>Gestão de florestas públicas.</resumo>
+      <elos>
+        <elo>e1</elo>
+      </elos>
+      <status>ok</status>
+      <fonte>https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2006/lei/l11284.htm</fonte>
+    </norma>
+    <norma>
+      <esfera>Federal</esfera>
+      <titulo>Lei 13.123/2015</titulo>
+      <resumo>Patrimônio genético e conhecimento tradicional: repartição de benefícios em derivados.</resumo>
+      <elos>
+        <elo>auxiliar</elo>
+      </elos>
+      <status>ok</status>
+      <fonte>https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13123.htm</fonte>
+    </norma>
+    <norma>
+      <esfera>Federal</esfera>
+      <titulo>Portaria SPU 284/2005</titulo>
+      <resumo>Uso de várzeas da União para o desbaste do açaí.</resumo>
+      <elos>
+        <elo>e1</elo>
+      </elos>
+      <status>conferir</status>
+      <fonte />
+    </norma>
+    <norma>
+      <esfera>Federal</esfera>
+      <titulo>Lei 9.433/1997</titulo>
+      <resumo>Política Nacional de Recursos Hídricos (outorga de poços).</resumo>
+      <elos>
+        <elo>e5</elo>
+        <elo>e6</elo>
+      </elos>
+      <status>ok</status>
+      <fonte>https://www.planalto.gov.br/ccivil_03/leis/l9433.htm</fonte>
+    </norma>
+    <norma>
+      <esfera>Federal</esfera>
+      <titulo>Lei 12.305/2010 e Decreto 10.936/2022</titulo>
+      <resumo>PNRS: resíduos sólidos e logística reversa.</resumo>
+      <elos>
+        <elo>e3</elo>
+        <elo>e7</elo>
+        <elo>e9</elo>
+        <elo>auxiliar</elo>
+      </elos>
+      <status>ok</status>
+      <fonte />
+    </norma>
+    <norma>
+      <esfera>Federal</esfera>
+      <titulo>CONAMA 430/2011 e 357/2005</titulo>
+      <resumo>Lançamento de efluentes e enquadramento de corpos d'água.</resumo>
+      <elos>
+        <elo>e5</elo>
+        <elo>e6</elo>
+        <elo>auxiliar</elo>
+      </elos>
+      <status>ok</status>
+      <fonte />
+    </norma>
+    <norma>
+      <esfera>Federal</esfera>
+      <titulo>NR-31</titulo>
+      <resumo>Segurança e saúde no trabalho rural.</resumo>
+      <elos>
+        <elo>e1</elo>
+        <elo>e2</elo>
+      </elos>
+      <status>ok</status>
+      <fonte />
+    </norma>
+    <norma>
+      <esfera>Federal</esfera>
+      <titulo>NR-35</titulo>
+      <resumo>Trabalho em altura; aplicabilidade à escalada com peconha a verificar.</resumo>
+      <elos>
+        <elo>e2</elo>
+      </elos>
+      <status>conferir</status>
+      <fonte />
+    </norma>
+    <norma>
+      <esfera>Federal</esfera>
+      <titulo>NR-12</titulo>
+      <resumo>Máquinas e equipamentos (despolpadeiras e batedeiras).</resumo>
+      <elos>
+        <elo>e6</elo>
+        <elo>e7</elo>
+      </elos>
+      <status>ok</status>
+      <fonte />
+    </norma>
+    <norma>
+      <esfera>Federal</esfera>
+      <titulo>NR-1, NR-6 e NR-24</titulo>
+      <resumo>Gestão de riscos, EPI e condições sanitárias no trabalho.</resumo>
+      <elos>
+        <elo>e2</elo>
+        <elo>e5</elo>
+        <elo>e6</elo>
+        <elo>e7</elo>
+      </elos>
+      <status>ok</status>
+      <fonte />
+    </norma>
+    <norma>
+      <esfera>Federal</esfera>
+      <titulo>Lei 8.078/1990 (CDC)</titulo>
+      <resumo>Defesa do consumidor.</resumo>
+      <elos>
+        <elo>e1</elo>
+        <elo>e2</elo>
+        <elo>e3</elo>
+        <elo>e4</elo>
+        <elo>e5</elo>
+        <elo>e6</elo>
+        <elo>e7</elo>
+        <elo>e8</elo>
+        <elo>e9</elo>
+        <elo>e10</elo>
+        <elo>auxiliar</elo>
+        <elo>apoio</elo>
+      </elos>
+      <status>ok</status>
+      <fonte>https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm</fonte>
+    </norma>
+    <norma>
+      <esfera>Federal</esfera>
+      <titulo>Lei 6.437/1977</titulo>
+      <resumo>Infrações à legislação sanitária.</resumo>
+      <elos>
+        <elo>e1</elo>
+        <elo>e2</elo>
+        <elo>e3</elo>
+        <elo>e4</elo>
+        <elo>e5</elo>
+        <elo>e6</elo>
+        <elo>e7</elo>
+        <elo>e8</elo>
+        <elo>e9</elo>
+        <elo>e10</elo>
+        <elo>auxiliar</elo>
+        <elo>apoio</elo>
+      </elos>
+      <status>ok</status>
+      <fonte>https://www.planalto.gov.br/ccivil_03/leis/l6437.htm</fonte>
+    </norma>
+    <norma>
+      <esfera>Federal</esfera>
+      <titulo>Lei 8.080/1990 e Lei 9.782/1999</titulo>
+      <resumo>SUS e Sistema Nacional de Vigilância Sanitária.</resumo>
+      <elos>
+        <elo>e1</elo>
+        <elo>e2</elo>
+        <elo>e3</elo>
+        <elo>e4</elo>
+        <elo>e5</elo>
+        <elo>e6</elo>
+        <elo>e7</elo>
+        <elo>e8</elo>
+        <elo>e9</elo>
+        <elo>e10</elo>
+        <elo>auxiliar</elo>
+        <elo>apoio</elo>
+      </elos>
+      <status>ok</status>
+      <fonte />
+    </norma>
+    <norma>
+      <esfera>Federal</esfera>
+      <titulo>Decreto-Lei 986/1969</titulo>
+      <resumo>Normas básicas sobre alimentos.</resumo>
+      <elos>
+        <elo>e1</elo>
+        <elo>e2</elo>
+        <elo>e3</elo>
+        <elo>e4</elo>
+        <elo>e5</elo>
+        <elo>e6</elo>
+        <elo>e7</elo>
+        <elo>e8</elo>
+        <elo>e9</elo>
+        <elo>e10</elo>
+        <elo>auxiliar</elo>
+        <elo>apoio</elo>
+      </elos>
+      <status>ok</status>
+      <fonte>https://www.planalto.gov.br/ccivil_03/decreto-lei/del0986.htm</fonte>
+    </norma>
+    <norma>
+      <esfera>Federal</esfera>
+      <titulo>Lei 9.933/1999 e Portaria INMETRO 248/2008</titulo>
+      <resumo>Metrologia legal e conteúdo líquido de produtos pré-medidos.</resumo>
+      <elos>
+        <elo>e3</elo>
+        <elo>e4</elo>
+        <elo>e7</elo>
+      </elos>
+      <status>conferir</status>
+      <fonte />
+    </norma>
+    <norma>
+      <esfera>Federal</esfera>
+      <titulo>Lei 9.537/1997</titulo>
+      <resumo>Segurança do tráfego aquaviário.</resumo>
+      <elos>
+        <elo>e3</elo>
+      </elos>
+      <status>ok</status>
+      <fonte>https://www.planalto.gov.br/ccivil_03/leis/l9537.htm</fonte>
+    </norma>
+    <norma>
+      <esfera>Federal</esfera>
+      <titulo>Lei 9.279/1996 e Portaria INPI 4/2022</titulo>
+      <resumo>Indicações Geográficas.</resumo>
+      <elos>
+        <elo>e1</elo>
+        <elo>e9</elo>
+      </elos>
+      <status>ok</status>
+      <fonte>https://www.planalto.gov.br/ccivil_03/ccivil_03/leis/l9279.htm</fonte>
+    </norma>
+    <norma>
+      <esfera>Federal</esfera>
+      <titulo>IG Açaí do Bailique</titulo>
+      <resumo>Indicação de Procedência BR402023000008-4, concedida em 8/4/2025 à ACTB; terceira IG de açaí do país.</resumo>
+      <elos>
+        <elo>e1</elo>
+        <elo>e9</elo>
+      </elos>
+      <status>ok</status>
+      <fonte />
+    </norma>
+    <norma>
+      <esfera>Federal</esfera>
+      <titulo>Lei 15.330/2026</titulo>
+      <resumo>Reconhece o açaí como fruta nacional (DOU de 8/1/2026).</resumo>
+      <elos>
+        <elo>e1</elo>
+        <elo>e2</elo>
+        <elo>e3</elo>
+        <elo>e4</elo>
+        <elo>e5</elo>
+        <elo>e6</elo>
+        <elo>e7</elo>
+        <elo>e8</elo>
+        <elo>e9</elo>
+        <elo>e10</elo>
+        <elo>auxiliar</elo>
+        <elo>apoio</elo>
+      </elos>
+      <status>ok</status>
+      <fonte />
+    </norma>
+    <norma>
+      <esfera>Amapá</esfera>
+      <titulo>Lei 1.914/2015</titulo>
+      <resumo>Programa Estadual de Qualidade do Açaí e Selo de Qualidade; cadastro de batedores e boas práticas de fabricação.</resumo>
+      <elos>
+        <elo>e2</elo>
+        <elo>e3</elo>
+        <elo>e4</elo>
+        <elo>e5</elo>
+        <elo>e6</elo>
+      </elos>
+      <status>ok</status>
+      <fonte>https://www.legisweb.com.br/legislacao/?id=287125</fonte>
+    </norma>
+    <norma>
+      <esfera>Amapá</esfera>
+      <titulo>Lei 2.260/2017</titulo>
+      <resumo>Registro de estabelecimentos e comercialização de produtos artesanais de origem animal e vegetal.</resumo>
+      <elos>
+        <elo>e6</elo>
+      </elos>
+      <status>ok</status>
+      <fonte>https://faolex.fao.org/docs/pdf/bra173633.pdf</fonte>
+    </norma>
+    <norma>
+      <esfera>Amapá</esfera>
+      <titulo>Lei 0869/2004 e Decreto 2.696/2006</titulo>
+      <resumo>Defesa e inspeção sanitária vegetal e animal. Verificado: as Leis 3.426/2026 e 3.428/2026 (13/1/2026) só revogam "disposições em contrário" (cláusula genérica, sem citar esta lei pelo nome) — ou seja, não há revogação expressa. Na prática, a parte vegetal desta lei deve ceder às duas leis novas onde o conteúdo coincidir; a parte animal (fora do escopo das leis novas) permanece intocada. Segue como "a conferir" pela imprecisão prática, não pela existência de revogação expressa.</resumo>
+      <elos>
+        <elo>e6</elo>
+      </elos>
+      <status>conferir</status>
+      <fonte />
+    </norma>
+    <norma>
+      <esfera>Amapá</esfera>
+      <titulo>Lei 3.428/2026</titulo>
+      <resumo>Dispõe sobre a defesa sanitária vegetal no Amapá; sancionada em 13/1/2026. Confirmado no texto: Art. 90 revoga apenas "disposições em contrário" (cláusula genérica) — não cita a Lei 0869/2004 nem outra norma específica.</resumo>
+      <elos>
+        <elo>e6</elo>
+      </elos>
+      <status>ok</status>
+      <fonte>https://www.normasbrasil.com.br/norma/lei-3428-2026-ap_489447.html</fonte>
+    </norma>
+    <norma>
+      <esfera>Amapá</esfera>
+      <titulo>Lei 3.426/2026</titulo>
+      <resumo>Dispõe sobre a política de inspeção sanitária vegetal no Amapá (produtos de origem vegetal para consumo); sancionada em 13/1/2026. Confirmado no texto: Art. 109 revoga apenas "disposições em contrário" (cláusula genérica) — não cita a Lei 0869/2004 nem outra norma específica.</resumo>
+      <elos>
+        <elo>e6</elo>
+      </elos>
+      <status>ok</status>
+      <fonte>https://www.normasbrasil.com.br/norma/lei-3426-2026-ap_489445.html</fonte>
+    </norma>
+    <norma>
+      <esfera>Amapá</esfera>
+      <titulo>Portaria DIAGRO 364/2024</titulo>
+      <resumo>Registro no SIE; entre as áreas de origem vegetal está a polpa de fruta artesanal.</resumo>
+      <elos>
+        <elo>e6</elo>
+      </elos>
+      <status>ok</status>
+      <fonte />
+    </norma>
+    <norma>
+      <esfera>Amapá</esfera>
+      <titulo>Portaria DIAGRO 17/2024</titulo>
+      <resumo>Registro de produtos no SIE-AP.</resumo>
+      <elos>
+        <elo>e6</elo>
+      </elos>
+      <status>conferir</status>
+      <fonte />
+    </norma>
+    <norma>
+      <esfera>Amapá</esfera>
+      <titulo>IN SEMA 1/2024</titulo>
+      <resumo>De 5/6/2024. Cria a DAPP, o RAP e o RAPC como atos autorizativos do manejo, extração e produção de palmito e frutos de açaí.</resumo>
+      <elos>
+        <elo>e1</elo>
+      </elos>
+      <status>ok</status>
+      <fonte>https://www.legisweb.com.br/legislacao/?id=460282</fonte>
+    </norma>
+    <norma>
+      <esfera>Amapá</esfera>
+      <titulo>IN SEMA 3/2009</titulo>
+      <resumo>Plano de Limpeza de Açaizal e autorização de transporte do palmito; ver se foi substituída.</resumo>
+      <elos>
+        <elo>e1</elo>
+      </elos>
+      <status>conferir</status>
+      <fonte />
+    </norma>
+    <norma>
+      <esfera>Amapá</esfera>
+      <titulo>PL 0073/2024</titulo>
+      <resumo>Dia Estadual dos Batedores de Açaí; aprovado na Alap em 2024.</resumo>
+      <elos>
+        <elo>e6</elo>
+      </elos>
+      <status>conferir</status>
+      <fonte />
+    </norma>
+    <norma>
+      <esfera>Pará</esfera>
+      <titulo>Decreto 2.475/2010</titulo>
+      <resumo>Programa Estadual de Qualidade do Açaí (alterado pelo Decreto 250/2011).</resumo>
+      <elos>
+        <elo>e2</elo>
+        <elo>e3</elo>
+        <elo>e4</elo>
+        <elo>e5</elo>
+        <elo>e6</elo>
+      </elos>
+      <status>ok</status>
+      <fonte />
+    </norma>
+    <norma>
+      <esfera>Pará</esfera>
+      <titulo>Decreto 326/2012</titulo>
+      <resumo>Requisitos higiênico-sanitários para batedores artesanais; cadastro e uso do branqueador — definição de “branqueamento” confirmada no texto (tratamento térmico que inativa enzimas).</resumo>
+      <elos>
+        <elo>e5</elo>
+        <elo>e6</elo>
+      </elos>
+      <status>ok</status>
+      <fonte>https://www.legisweb.com.br/legislacao/?id=148207</fonte>
+    </norma>
+    <norma>
+      <esfera>Pará</esfera>
+      <titulo>Lei 7.565/2011 e Decreto 480/2012</titulo>
+      <resumo>Licenciamento de estabelecimentos e registro de produtos artesanais comestíveis; execução pela ADEPARÁ. O decreto regulamentador foi publicado em 16/7/2012; número 480 ainda a confirmar.</resumo>
+      <elos>
+        <elo>e6</elo>
+      </elos>
+      <status>conferir</status>
+      <fonte>https://www.legisweb.com.br/legislacao/?id=148089</fonte>
+    </norma>
+    <norma>
+      <esfera>Pará</esfera>
+      <titulo>Lei 11.140/2025</titulo>
+      <resumo>Batedor artesanal (MEI, até 40 latas de 14kg por dia = 240L/dia e 7.200L/mês); congelamento entre –18 e –25°C; estoque regulador. Publicada em 4/9/2025 (origem: PL 344/2025, dep. Carlos Bordalo).</resumo>
+      <elos>
+        <elo>e6</elo>
+        <elo>e7</elo>
+      </elos>
+      <status>ok</status>
+      <fonte>https://www.alepa.pa.gov.br/Comunicacao/Noticia/11186/lei-regulamenta-atividade-de-batedores-artesanais-de-acai-no-para</fonte>
+    </norma>
+    <norma>
+      <esfera>Pará</esfera>
+      <titulo>Portaria ADEPARÁ 2.789/2020</titulo>
+      <resumo>Trânsito de frutos de açaí, com rastreabilidade (GTV).</resumo>
+      <elos>
+        <elo>e3</elo>
+        <elo>e4</elo>
+      </elos>
+      <status>ok</status>
+      <fonte />
+    </norma>
+    <norma>
+      <esfera>Pará</esfera>
+      <titulo>Portaria ADEPARÁ 1.597/2024</titulo>
+      <resumo>Padrão de identidade e qualidade do grão de açaí torrado e moído.</resumo>
+      <elos>
+        <elo>auxiliar</elo>
+      </elos>
+      <status>ok</status>
+      <fonte />
+    </norma>
+    <norma>
+      <esfera>Pará</esfera>
+      <titulo>IN SEMA 9/2013</titulo>
+      <resumo>Declaração ambiental e relatório anual para manejo de palmito e frutos de açaí em várzeas.</resumo>
+      <elos>
+        <elo>e1</elo>
+      </elos>
+      <status>ok</status>
+      <fonte />
+    </norma>
+    <norma>
+      <esfera>Pará</esfera>
+      <titulo>PL 169/2024</titulo>
+      <resumo>Padronização mais ampla da comercialização do açaí (industrialização, distribuição e mercado interestadual/internacional); processo distinto do PL 344/2025 que virou a Lei 11.140/2025. Confirmado: aprovado pelo plenário da Alepa em 8/4/2025 (dol.com.br). Sanção e número de lei definitivo ainda não localizados.</resumo>
+      <elos>
+        <elo>e6</elo>
+        <elo>e7</elo>
+      </elos>
+      <status>conferir</status>
+      <fonte />
+    </norma>
+    <norma>
+      <esfera>Amazonas</esfera>
+      <titulo>LC 70/2009</titulo>
+      <resumo>Código de Saúde do Estado do Amazonas (base sanitária geral).</resumo>
+      <elos>
+        <elo>e5</elo>
+        <elo>e6</elo>
+        <elo>e9</elo>
+      </elos>
+      <status>ok</status>
+      <fonte />
+    </norma>
+    <norma>
+      <esfera>Macapá</esfera>
+      <titulo>Lei 2.914/2025</titulo>
+      <resumo>Programa municipal de coleta, transporte, transbordo, tratamento e destino final do caroço de açaí; sancionada em 27/5/2025, publicada em 31/5/2025 (origem: PL 014/25-CMM, vereador Pedro DaLua).</resumo>
+      <elos>
+        <elo>e6</elo>
+        <elo>auxiliar</elo>
+      </elos>
+      <status>ok</status>
+      <fonte>https://www.legisweb.com.br/legislacao/?id=479114</fonte>
+    </norma>
+    <norma>
+      <esfera>Macapá</esfera>
+      <titulo>Lei 2.466/2021</titulo>
+      <resumo>Batedeiras como atividade essencial, sujeitas às determinações sanitárias da Secretaria de Saúde.</resumo>
+      <elos>
+        <elo>e6</elo>
+        <elo>e9</elo>
+      </elos>
+      <status>ok</status>
+      <fonte />
+    </norma>
+    <norma>
+      <esfera>Macapá</esfera>
+      <titulo>Leis 2.532/2021 e 2.555/2022</titulo>
+      <resumo>Serviço de Inspeção Municipal (SIM) para produtos de origem animal e vegetal; a segunda altera a primeira.</resumo>
+      <elos>
+        <elo>e6</elo>
+      </elos>
+      <status>ok</status>
+      <fonte />
+    </norma>
+    <norma>
+      <esfera>Macapá</esfera>
+      <titulo>LC 27/2004</titulo>
+      <resumo>Licenciamento, autorização e fiscalização das atividades socioeconômicas.</resumo>
+      <elos>
+        <elo>e6</elo>
+        <elo>e9</elo>
+      </elos>
+      <status>ok</status>
+      <fonte />
+    </norma>
+    <norma>
+      <esfera>Macapá</esfera>
+      <titulo>Código Sanitário do Município</titulo>
+      <resumo>Número da lei ainda não confirmado. Correção: a LC 144/2021 é o Código Tributário de Macapá (não o sanitário) — descartada essa hipótese.</resumo>
+      <elos>
+        <elo>e5</elo>
+        <elo>e6</elo>
+        <elo>e9</elo>
+      </elos>
+      <status>conferir</status>
+      <fonte />
+    </norma>
+    <norma>
+      <esfera>Macapá</esfera>
+      <titulo>Autorização ambiental para batedeiras</titulo>
+      <resumo>Instrumento lançado pela Prefeitura (Semam) para cadastrar e regularizar batedores; ato normativo a localizar.</resumo>
+      <elos>
+        <elo>e6</elo>
+      </elos>
+      <status>conferir</status>
+      <fonte />
+    </norma>
+    <norma>
+      <esfera>Belém</esfera>
+      <titulo>Casa do Açaí (Devisa/Sesma)</titulo>
+      <resumo>Fiscaliza o cumprimento do Decreto estadual 326/2012; selo “Açaí Bom”.</resumo>
+      <elos>
+        <elo>e5</elo>
+        <elo>e6</elo>
+      </elos>
+      <status>ok</status>
+      <fonte />
+    </norma>
+    <norma>
+      <esfera>Belém</esfera>
+      <titulo>Portaria SEDCON 90/2025</titulo>
+      <resumo>Horário do comércio atacadista na Feira do Açaí.</resumo>
+      <elos>
+        <elo>e4</elo>
+      </elos>
+      <status>conferir</status>
+      <fonte />
+    </norma>
+    <norma>
+      <esfera>Manaus</esfera>
+      <titulo>Lei 392/1997 e Decreto 3.910/1997</titulo>
+      <resumo>Código Sanitário de Manaus.</resumo>
+      <elos>
+        <elo>e5</elo>
+        <elo>e6</elo>
+        <elo>e9</elo>
+      </elos>
+      <status>ok</status>
+      <fonte />
+    </norma>
+    <norma>
+      <esfera>Manaus</esfera>
+      <titulo>Licença Sanitária (LC de 27/12/2018)</titulo>
+      <resumo>Licença Sanitária e taxas; número da lei (LC 10/2018?) a confirmar.</resumo>
+      <elos>
+        <elo>e6</elo>
+        <elo>e9</elo>
+      </elos>
+      <status>conferir</status>
+      <fonte />
+    </norma>
+    <norma>
+      <esfera>Manaus</esfera>
+      <titulo>Decreto 4.648/2019</titulo>
+      <resumo>REDESIM/SLIM: licenciamento e alvará de funcionamento.</resumo>
+      <elos>
+        <elo>e6</elo>
+        <elo>e9</elo>
+      </elos>
+      <status>ok</status>
+      <fonte />
+    </norma>
+    <norma>
+      <esfera>Manaus</esfera>
+      <titulo>LC 5/2014</titulo>
+      <resumo>Código de Posturas de Manaus.</resumo>
+      <elos>
+        <elo>e6</elo>
+        <elo>e9</elo>
+      </elos>
+      <status>ok</status>
+      <fonte />
+    </norma>
+    <norma>
+      <esfera>Outros estados</esfera>
+      <titulo>Roraima: Decreto 30.250-E/2021</titulo>
+      <resumo>Programa Estadual de Qualidade do Açaí.</resumo>
+      <elos>
+        <elo>e6</elo>
+      </elos>
+      <status>ok</status>
+      <fonte />
+    </norma>
+    <norma>
+      <esfera>Outros estados</esfera>
+      <titulo>Maranhão: Portaria SES 954/2024</titulo>
+      <resumo>BPF de polpa de juçara/açaí, bacaba e buriti para batedores artesanais.</resumo>
+      <elos>
+        <elo>e5</elo>
+        <elo>e6</elo>
+      </elos>
+      <status>ok</status>
+      <fonte />
+    </norma>
+    <norma>
+      <esfera>Outros estados</esfera>
+      <titulo>Acre: Lei 3.513/2019</titulo>
+      <resumo>Programa Estadual de Qualidade do Açaí e selo.</resumo>
+      <elos>
+        <elo>e6</elo>
+      </elos>
+      <status>conferir</status>
+      <fonte />
+    </norma>
+    <norma>
+      <esfera>Técnicas</esfera>
+      <titulo>ABNT NBR ISO 22000</titulo>
+      <resumo>Gestão da segurança de alimentos.</resumo>
+      <elos>
+        <elo>e5</elo>
+        <elo>e6</elo>
+        <elo>e7</elo>
+      </elos>
+      <status>ok</status>
+      <fonte />
+    </norma>
+    <norma>
+      <esfera>Técnicas</esfera>
+      <titulo>ABNT NBR 10004</titulo>
+      <resumo>Classificação de resíduos sólidos.</resumo>
+      <elos>
+        <elo>auxiliar</elo>
+      </elos>
+      <status>ok</status>
+      <fonte />
+    </norma>
+    <norma>
+      <esfera>Técnicas</esfera>
+      <titulo>Codex CAC/RCP 1</titulo>
+      <resumo>Princípios gerais de higiene dos alimentos.</resumo>
+      <elos>
+        <elo>e1</elo>
+        <elo>e2</elo>
+        <elo>e3</elo>
+        <elo>e4</elo>
+        <elo>e5</elo>
+        <elo>e6</elo>
+        <elo>e7</elo>
+        <elo>e8</elo>
+        <elo>e9</elo>
+        <elo>e10</elo>
+        <elo>auxiliar</elo>
+        <elo>apoio</elo>
+      </elos>
+      <status>ok</status>
+      <fonte />
+    </norma>
+    <norma>
+      <esfera>Técnicas</esfera>
+      <titulo>FSC</titulo>
+      <resumo>Certificação florestal; o açaí da Amazonbai (Bailique) foi o primeiro do mundo certificado, em 2016.</resumo>
+      <elos>
+        <elo>e1</elo>
+      </elos>
+      <status>ok</status>
+      <fonte />
+    </norma>
+    <norma>
+      <esfera>Federal</esfera>
+      <titulo>Lei 7.678/1988</titulo>
+      <resumo>Reserva o nome “vinho” à bebida de uva (art. 3º, parágrafo único) — base do debate sobre chamar produtos de açaí de “vinho”. Confirmado: o Decreto 12.709/2025 (31/10/2025) regulamenta expressamente esta lei junto com as Leis 8.171/1991, 8.918/1994, 9.972/2000 e 14.515/2022, com uma subseção própria sobre "vinho e derivados da uva e do vinho" (arts. 92-94). Como a Lei 8.918/1994 também era a base do Decreto 6.871/2009, é provável que o 12.709/2025 o tenha substituído — não encontrei o artigo de revogação para confirmar (ver nota em Decreto 6.871/2009). A Lei 13.648/2018 (base do Decreto 10.026/2019) não está na lista de normas regulamentadas pelo 12.709/2025, então o 10.026/2019 não parece afetado.</resumo>
+      <elos>
+        <elo>e6</elo>
+        <elo>auxiliar</elo>
+      </elos>
+      <status>conferir</status>
+      <fonte>https://legis.senado.leg.br/norma/549554/publicacao/15751958</fonte>
+    </norma>
+    <norma>
+      <esfera>Técnicas</esfera>
+      <titulo>Embrapa Amapá: Açaí Seguro</titulo>
+      <resumo>Material técnico de BPF e choque térmico para batedeiras.</resumo>
+      <elos>
+        <elo>e5</elo>
+        <elo>e6</elo>
+      </elos>
+      <status>ok</status>
+      <fonte />
+    </norma>
+  </normas>
+  <notas>
+    <nota>Resolvido (2026-10-11): as Leis 3.426/2026 e 3.428/2026 (AP) só têm cláusula de revogação genérica ("disposições em contrário"), sem citar a Lei 0869/2004 — não há revogação expressa. Na prática, a parte vegetal da lei de 2004 cede às leis novas onde o conteúdo coincide; a parte animal fica intocada.</nota>
+    <nota>Resolvido (2026-10-11): o Decreto 6.871/2009 está CONFIRMADO revogado pelo Decreto 12.709/2025 (aviso explícito na página do Planalto). Criada entrada própria para o Decreto 12.709/2025. O Decreto 10.026/2019 não foi revogado por ele, mas tem revogação parcial própria e não relacionada (Decreto 12.502/2025, ver nota abaixo).</nota>
+    <nota>Prioridade: o Decreto 10.026/2019 teve os Arts. 32, 33, 43 e 44 revogados pelo Decreto 12.502/2025 — ainda não verifiquei se essas partes tratam de polpa de fruta/Sipeagro ou de outra categoria de agroindústria rural do mesmo decreto.</nota>
+    <nota>A conferir: na RDC 275/2002 (Anvisa), a ementa, os Arts. 1º-7º e o Anexo I aparecem riscados na fonte oficial (bvsms) — sinal típico de revogação — mas não achei qual norma posterior fez isso. Buscar diretamente no site atual da Anvisa (não só o espelho bvsms/antigo.anvisa).</nota>
+    <nota>IN SDA 37/2018 (parâmetros de suco/polpa, inclui o teor mínimo de 8% do açaí): a Portaria SDA/MAPA 1173/2024 propõe alterar os itens 44 e 64 do Anexo I, mas ainda está em consulta pública (não é alteração definitiva) e não confirmei se esses itens são do açaí ou de outra fruta da tabela. Monitorar.</nota>
+    <nota>IN MAPA 72/2018 (registro Sipeagro): há uma minuta de alteração em consulta pública no site do MAPA ("registroestabelecimentos"); ainda não é alteração definitiva. IN MAPA 49/2018: nenhum sinal de revogação encontrado numa busca rápida, mas não fiz o fetch direto da fonte oficial ainda.</nota>
+    <nota>Monitorar: a RDC 727/2022 (rotulagem geral) está em Consulta Pública nº 1.400/2026 para alterar declaração quantitativa de ingredientes, tecnologia de transmissão da informação do rótulo e rotulagem de alimentos irradiados — consulta aberta de 17/7 a 15/10/2026, ainda sem texto final.</nota>
+    <nota>Monitorar: a RDC 243/2018 (suplementos alimentares) está em processo de alteração desde a Consulta Pública nº 1.325/2025 (17/4/2025); a Anvisa fez um diálogo setorial sobre o resultado em 2026, mas não confirmei se já virou resolução definitiva (página da notícia fora do ar no momento da checagem).</nota>
+    <nota>RDC 722/2022 e IN 160/2022 (limites de contaminantes): nenhuma revogação confirmada; há alguma atividade da diretoria colegiada da Anvisa em 2025 (votos de reunião) que pode indicar revisão em curso, não aprofundei.</nota>
+    <nota>Padrão identificado (2026-10-14): a Lei 14.515/2022 revoga pontualmente artigos de SANÇÕES/penalidades em várias leis agrícolas do MAPA ao mesmo tempo (já confirmado em Lei 8.918/1994 art. 9º, Lei 10.711/2003 arts. 42 e 43 I-VI, Lei 10.831/2003 art. 6º) — parece ser uma consolidação geral do regime de penalidades, não revogações de mérito. Ao checar outras leis do MAPA/Vigilância Agropecuária, vale checar direto se algum artigo de sanção foi pego por ela, em vez de tratar cada uma como surpresa isolada.</nota>
+    <nota>Lei 11.947/2009 (PNAE): o Art. 14 (percentual mínimo de compra da agricultura familiar) mudou nos últimos anos — o texto consolidado mostra 30% numa versão e 45% noutra (leis de 2023-2025: 14.660, 14.734, 15.178, 15.226, 15.255, 15.276). Confirmar qual percentual vigora hoje.</nota>
+    <nota>Amazonas: não localizei lei ou decreto estadual específico sobre açaí; detalhar ADAF, IDAM e VISA-AM.</nota>
+    <nota>Amapá: não localizei a portaria que regulamenta a Lei 1.914/2015 (equipamentos e requisitos).</nota>
+    <nota>Macapá: número do Código Sanitário ainda não confirmado (a LC 144/2021 é o Código Tributário, não o sanitário — hipótese descartada); mais duas buscas (2026-10-11) não acharam o número — tentar o portal do Diário Oficial do Município diretamente, não só agregadores. Localizar também o ato da autorização ambiental para batedeiras.</nota>
+    <nota>Pará: o PL 169/2024 foi aprovado pelo plenário da Alepa em 8/4/2025 (confirmado); sanção e número de lei definitivo ainda não localizados — é um processo distinto do PL 344/2025, que virou a Lei 11.140/2025.</nota>
+    <nota>NR-35: verificar a aplicabilidade à escalada com peconha.</nota>
+    <nota>Ainda sem fonte com link: Portaria MAPA 52/2021, Portaria SPA/MAPA 5/2024, Lei 11.326/2006, Lei 15.190/2025, Lei 12.305/2010, CONAMA 430/2011, as NRs, Lei 9.933/1999, IG do Bailique, Lei 15.330/2026, boa parte de PA/AM/municípios/outros estados e as normas técnicas (ABNT, Codex, FSC, Embrapa) — nesta rodada priorizei o bloco federal (Anvisa/MAPA) e o Amapá.</nota>
+    <nota>Ainda não cobertos: tributário (ICMS, IBS/CBS), exportação (MAPA, SECEX e exigências do destino), navegação (autoridade marítima) e regime de uso das várzeas (SPU).</nota>
+    <nota>Elo 10 (consumo final): detalhar utensílios, equipamentos e pontos críticos.</nota>
+    <nota>Siglas (2026-10-15): criado src/siglas.json — dicionário de acrônimos com dica (expansão + link institucional) ao passar o mouse, em todo o site. 97 cadastradas, 38 ainda como 'conferir' (quase sempre o link, não a expansão). Faltam pesquisar e cadastrar: Sipeagro/SIPEAGRO (nome oficial do sistema — aparece em IN MAPA 72/2018 e Decreto 10.026/2019), ACTB (associação do Bailique, titular da IG), DAPP/RAP/RAPC (atos da IN SEMA 1/2024), SVS-GEA (de propósito não cadastrada junto do SVS/MS da Portaria 326/1997 — são siglas distintas e cadastrar as duas como 'SVS' colidiria), SEDCON (Belém) e SLIM (Decreto 4.648/2019, Manaus).</nota>
+    <nota>Links corrigidos (2026-10-17, apontados pelo usuário): SEMA/SEMA-AP e DIAGRO/DIAGRO-AP migraram para o novo domínio *.portal.ap.gov.br (sema.portal.ap.gov.br/coema, diagro.portal.ap.gov.br); RESEX, NR e ZARC tiveram a url em siglas.json trocada para a página que substituiu a antiga. Em normas.json, a Portaria SVS/MS 326/1997, a IN MAPA 49/2018, a RDC 727/2022 e os três pares com dois instrumentos no mesmo título (RDC 724/2022 e IN 161/2022; RDC 722/2022 e IN 160/2022; RDC 429/2020 e IN 75/2020) tiveram a fonte trocada de antigo.anvisa.gov.br (fora do ar) para anvisalegis.datalegis.net ou gov.br/agricultura. Nos três pares, o usuário deu um link por instrumento; mantive a fonte apontando para o mesmo lado que já estava antes da correção (IN 161, IN 160, RDC 429) para não mudar qual dos dois instrumentos o link representa — os links do outro lado (RDC 722/2022 e IN 75/2020, avulsos) ficaram sem uso.</nota>
+    <nota>PENDENTE (2026-10-17): o link dado pelo usuário para 'IN SEMA 1/2024' é do SEMA do Maranhão (sema.ma.gov.br, assunto 'fiscalização'). A entrada existente com esse título em normas.json é do SEMA do Amapá (esfera Amapá; cria DAPP/RAP/RAPC para manejo de açaí em várzea) — mesmo número e sigla, instrumento diferente, por coincidência. A fonte dessa entrada NÃO foi alterada (continua https://www.legisweb.com.br/legislacao/?id=460282) até confirmar com o usuário qual é o link certo para a versão Amapá.</nota>
+    <nota>Dica de sigla em touch (2026-10-19): toque agora abre/fecha a dica (ver README, seção 'Siglas e abreviações'). Pegadinha real encontrada e corrigida durante o teste: tocar o &lt;span tabindex="0"&gt; move o foco pra ele ANTES do click (mousedown dispara focusout de quem tinha foco e focusin na própria sigla), e o focusin sempre abre a dica (pra funcionar por teclado) — um primeiro design que decidia abrir/fechar pelo estado ATUAL no momento do click fecharia o que o focusin do mesmo toque tinha acabado de abrir, parecendo que nada acontecia ao tocar. Corrigido tirando uma 'foto' do estado (touchSiglaWasOpen) no touchstart, antes de qualquer efeito colateral do próprio toque, e decidindo por ela no click. Também descoberto ao testar: os métodos de conveniência do Playwright (locator.tap()/.scroll_into_view_if_needed()) posicionam um mouse de verdade antes do gesto e disparam um mouseover genuíno ANTES do touchstart — não acontece num toque real (não existe mouse num celular) e mascarava/causava falsos negativos; os testes usam scrollIntoView nativo + page.touchscreen.tap para simular um toque real com fidelidade.</nota>
+    <nota>Conteúdo desatualizado por cópia local (2026-10-22, relatado pelo usuário): confirmado e corrigido um bug real -- qualquer edição salva no navegador (mesmo uma acidental, só testando 'Editar') passava a vencer a semente embutida pra sempre, inclusive num hard refresh, até alguém clicar em 'Restaurar conteúdo original'. Causa: init() fazia state = Object.assign({}, cloneSeed(), snap.data()), um merge RASO -- cada array (blocos/normas/notas/siglas) salvo localmente substituía o array inteiro da semente nova, não só os campos realmente editados. Um link corrigido em normas.json, por exemplo, nunca chegava a quem já tivesse qualquer coisa salva localmente. Corrigido com um hash do conteúdo calculado em build.py (SEED_VERSION, baseado no conteúdo -- não timestamp, então rebuildar sem mudar normas/blocos/notas/siglas não invalida à toa o que estiver salvo) gravado junto do estado a cada salvamento; no carregamento, só reaproveita o que está salvo se a versão bater com a deste build, senão descarta em favor do conteúdo publicado (com aviso na barra de status) -- isso também corrige automaticamente, na primeira visita após este build, os navegadores que já estavam presos numa cópia antiga de antes desta correção existir (salvamentos desse tipo não têm nenhum campo de versão, então contam como desatualizados por definição). Ver README, seção 'Segurança e robustez'.</nota>
+    <nota>Modelo da cadeia (2026-11-04): os elos 1-4 (produção primária, colheita/debulha/acondicionamento, transporte primário e portos, comercialização do fruto) passaram da Cadeia principal para a Cadeia de suprimentos — tudo que vem antes da transformação do fruto é suprimento; a Cadeia principal agora é a cadeia de processamento (elos 5-10, do beneficiamento ao consumo final). Só o campo 'grupo' mudou: os ids e1-e4 continuam os mesmos, então as normas marcadas com esses elos (e1: 25, e2: 11, e3: 12, e4: 11) seguem válidas sem alteração. Pegadinha corrigida junto: o botão 'Ver legislação' do painel de detalhe decidia entre 'deste elo' e 'aplicável' pelo GRUPO do bloco; sem ajuste, e1-e4 passariam a filtrar por 'apoio' (12 normas, nenhuma delas as de e1-e4). Agora a decisão é pelo id do bloco (e1..e10). Na raia de suprimentos, e1-e4 aparecem como cartões soltos, sem numeração.</nota>
+    <nota>Modelo como dados (2026-11-09): quais grupos/raias, sistemas de contexto e etiquetas de elo existem deixou de ser código (GRUPO_IDS/SISTEMA_IDS/ELO_IDS no build.py, SISTEMAS/lanes/ELO_TAG_POR_GRUPO no template) e passou para src/modelo.json, que viaja no estado, no export e no import; o build valida o modelo e as referências contra ele, e o navegador faz a mesma checagem ao importar. Um documento de outro domínio agora sai trocando só arquivos de dados (teste automatizado). Três mudanças de comportamento a conhecer: (1) o botão 'Ver legislação aplicável' estava com o mapeamento trocado — Circular abria o filtro 'auxiliar' e Auxiliar/Suprimentos abriam 'apoio'; agora Auxiliar → 'auxiliar' (as 16 normas passam a abrir pelos blocos p1, p5, p6) e Circular/Suprimentos → 'apoio' (as 12 normas); (2) o campo 'elos' da tabela de normas reconhece só id, abreviação ou apelido do modelo — 'auxiliares' (prefixo) e 'e11' (elo inexistente) deixam de ser aceitos; (3) como a semente ganhou o modelo, o hash SEED_VERSION mudou: quem tinha edição local salva a vê substituída uma única vez, com o aviso de sempre. Importar um arquivo com bloco/norma apontando para grupo, sistema ou elo inexistente agora é recusado; exports antigos (sem modelo) continuam entrando.</nota>
+    <nota>Identidade e vistas como dados (2026-11-10): o 'casco' do documento deixou de ser código. Título, marca, ícone do favicon, descrição e a chave de armazenamento (slug) vêm de src/meta.json; o menu, as seções, os títulos/introduções e o vocabulário da vista de normas (cabeçalhos, busca, contagem, selo 'a conferir', ordem das esferas, botões 'Ver legislação…') vêm de modelo.vistas, com quatro tipos de vista (diagrama, normas, cartoes, lista). A vista Institucional passou a ser 'cartões do grupo X' (não mais amarrada ao id 'institucional'); meta.intro virou a introdução da vista Cadeia; meta.margem continua sem uso. Efeitos a conhecer: (1) SEED_VERSION mudou de novo — quem tinha edição local salva a vê substituída uma única vez, com o aviso de sempre (segunda vez em poucos dias); (2) a chave de armazenamento e o nome do arquivo exportado continuam iguais (observatorio-acai); (3) a mensagem de importação recusada agora diz 'exportado por "&lt;título&gt;"' em vez de 'pelo Observatório do Açaí'; (4) exports da Fase 2 continuam entrando, completados com as vistas do build. Endurecimento junto: o build agora responde com mensagem (não traceback) a valores não-textuais em ids/tipos, e o regex de ids de vista/slug usa fullmatch (o $ do Python aceitaria 'abc\n'). Os scripts de teste vivem fora do repositório; um domínio-teste (café) com identidade, vistas e vocabulário próprios, sem vista de notas e com duas vistas de cartões, é gerado só com arquivos de dados.</nota>
+  </notas>
+  <siglas>
+    <sigla chave="MAPA">
+      <expansao>Ministério da Agricultura, Pecuária e Abastecimento</expansao>
+      <url>https://www.gov.br/agricultura/pt-br</url>
+      <status>ok</status>
+    </sigla>
+    <sigla chave="Anvisa">
+      <expansao>Agência Nacional de Vigilância Sanitária</expansao>
+      <url>https://www.gov.br/anvisa/pt-br</url>
+      <status>ok</status>
+    </sigla>
+    <sigla chave="IBAMA">
+      <expansao>Instituto Brasileiro do Meio Ambiente e dos Recursos Naturais Renováveis</expansao>
+      <url>https://www.gov.br/ibama/pt-br</url>
+      <status>ok</status>
+    </sigla>
+    <sigla chave="ICMBio">
+      <expansao>Instituto Chico Mendes de Conservação da Biodiversidade</expansao>
+      <url>https://www.gov.br/icmbio/pt-br</url>
+      <status>ok</status>
+    </sigla>
+    <sigla chave="INCRA">
+      <expansao>Instituto Nacional de Colonização e Reforma Agrária</expansao>
+      <url>https://www.gov.br/incra/pt-br</url>
+      <status>ok</status>
+    </sigla>
+    <sigla chave="SPU">
+      <expansao>Secretaria de Patrimônio da União — gestão dos imóveis e áreas da União, como as várzeas onde o açaí nativo é manejado</expansao>
+      <url>https://www.gov.br/economia/pt-br</url>
+      <status>conferir</status>
+    </sigla>
+    <sigla chave="INMETRO">
+      <expansao>Instituto Nacional de Metrologia, Qualidade e Tecnologia</expansao>
+      <url>https://www.gov.br/inmetro/pt-br</url>
+      <status>ok</status>
+    </sigla>
+    <sigla chave="INPI">
+      <expansao>Instituto Nacional da Propriedade Industrial</expansao>
+      <url>https://www.gov.br/inpi/pt-br</url>
+      <status>ok</status>
+    </sigla>
+    <sigla chave="MTE">
+      <expansao>Ministério do Trabalho e Emprego</expansao>
+      <url>https://www.gov.br/trabalho-e-emprego/pt-br</url>
+      <status>ok</status>
+    </sigla>
+    <sigla chave="BNDES">
+      <expansao>Banco Nacional de Desenvolvimento Econômico e Social</expansao>
+      <url>https://www.bndes.gov.br</url>
+      <status>ok</status>
+    </sigla>
+    <sigla chave="STF">
+      <expansao>Supremo Tribunal Federal</expansao>
+      <url>https://portal.stf.jus.br</url>
+      <status>ok</status>
+    </sigla>
+    <sigla chave="SECEX">
+      <expansao>Secretaria de Comércio Exterior</expansao>
+      <url>https://www.gov.br/mdic/pt-br</url>
+      <status>conferir</status>
+    </sigla>
+    <sigla chave="PNAE">
+      <expansao>Programa Nacional de Alimentação Escolar</expansao>
+      <url>https://www.gov.br/fnde/pt-br/acesso-a-informacao/acoes-e-programas/programas/pnae</url>
+      <status>conferir</status>
+    </sigla>
+    <sigla chave="PAA">
+      <expansao>Programa de Aquisição de Alimentos</expansao>
+      <url>https://www.gov.br/cidadania/pt-br</url>
+      <status>conferir</status>
+    </sigla>
+    <sigla chave="SNUC">
+      <expansao>Sistema Nacional de Unidades de Conservação</expansao>
+      <url>https://www.gov.br/icmbio/pt-br/assuntos/biodiversidade/unidades-de-conservacao</url>
+      <status>ok</status>
+    </sigla>
+    <sigla chave="PNRS">
+      <expansao>Política Nacional de Resíduos Sólidos</expansao>
+      <url>https://www.gov.br/mma/pt-br</url>
+      <status>conferir</status>
+    </sigla>
+    <sigla chave="CONAMA">
+      <expansao>Conselho Nacional do Meio Ambiente</expansao>
+      <url>https://www.gov.br/mma/pt-br/conama</url>
+      <status>ok</status>
+    </sigla>
+    <sigla chave="ZARC">
+      <expansao>Zoneamento Agrícola de Risco Climático — define as épocas de plantio com menor risco de perda por clima, usado para crédito e seguro rural</expansao>
+      <url>https://mapa-indicadores.agricultura.gov.br/publico/extensions/Zarc/Zarc.html</url>
+      <status>ok</status>
+    </sigla>
+    <sigla chave="CAR">
+      <expansao>Cadastro Ambiental Rural</expansao>
+      <url>https://www.car.gov.br</url>
+      <status>ok</status>
+    </sigla>
+    <sigla chave="RNC">
+      <expansao>Registro Nacional de Cultivares</expansao>
+      <url>https://www.gov.br/agricultura/pt-br/assuntos/insumos-agropecuarios/insumos-agricolas/sementes-e-mudas</url>
+      <status>conferir</status>
+    </sigla>
+    <sigla chave="MEI">
+      <expansao>Microempreendedor Individual</expansao>
+      <url>https://www.gov.br/empresas-e-negocios/pt-br/empreendedor</url>
+      <status>ok</status>
+    </sigla>
+    <sigla chave="CDC">
+      <expansao>Código de Defesa do Consumidor (Lei 8.078/1990)</expansao>
+      <url>https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm</url>
+      <status>ok</status>
+    </sigla>
+    <sigla chave="SUS">
+      <expansao>Sistema Único de Saúde</expansao>
+      <url>https://www.gov.br/saude/pt-br</url>
+      <status>ok</status>
+    </sigla>
+    <sigla chave="PGPM">
+      <expansao>Política de Garantia de Preços Mínimos</expansao>
+      <url>https://www.conab.gov.br</url>
+      <status>conferir</status>
+    </sigla>
+    <sigla chave="Pronaf">
+      <expansao>Programa Nacional de Fortalecimento da Agricultura Familiar</expansao>
+      <url>https://www.gov.br/agricultura/pt-br/assuntos/pronaf</url>
+      <status>conferir</status>
+    </sigla>
+    <sigla chave="Proagro">
+      <expansao>Programa de Garantia da Atividade Agropecuária — seguro agrícola público contra perdas climáticas</expansao>
+      <url>https://www.bcb.gov.br</url>
+      <status>conferir</status>
+    </sigla>
+    <sigla chave="REDESIM">
+      <expansao>Rede Nacional para a Simplificação do Registro e da Legalização de Empresas e Negócios</expansao>
+      <status>conferir</status>
+    </sigla>
+    <sigla chave="ICMS">
+      <expansao>Imposto sobre Circulação de Mercadorias e Serviços — tributo estadual</expansao>
+      <status>ok</status>
+    </sigla>
+    <sigla chave="IBS">
+      <expansao>Imposto sobre Bens e Serviços — novo tributo estadual/municipal criado pela reforma tributária (substitui ICMS e ISS)</expansao>
+      <status>ok</status>
+    </sigla>
+    <sigla chave="CBS">
+      <expansao>Contribuição sobre Bens e Serviços — novo tributo federal criado pela reforma tributária (substitui PIS/Cofins)</expansao>
+      <status>ok</status>
+    </sigla>
+    <sigla chave="LC">
+      <expansao>Lei Complementar — tipo de lei exigido pela Constituição para certas matérias, aprovada por maioria absoluta no Congresso</expansao>
+      <status>ok</status>
+    </sigla>
+    <sigla chave="IN">
+      <expansao>Instrução Normativa — ato infralegal pelo qual um órgão (MAPA, SEMA etc.) detalha como aplicar uma lei ou decreto</expansao>
+      <status>ok</status>
+    </sigla>
+    <sigla chave="NR">
+      <expansao>Norma Regulamentadora — normas de segurança e saúde no trabalho do Ministério do Trabalho e Emprego</expansao>
+      <url>https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/inspecao-do-trabalho/seguranca-e-saude-no-trabalho/ctpp-nrs/normas-regulamentadoras-nrs</url>
+      <status>ok</status>
+    </sigla>
+    <sigla chave="RDC">
+      <expansao>Resolução da Diretoria Colegiada — ato normativo da Anvisa</expansao>
+      <url>https://www.gov.br/anvisa/pt-br/assuntos/legislacao</url>
+      <status>conferir</status>
+    </sigla>
+    <sigla chave="PL">
+      <expansao>Projeto de Lei — proposta ainda em tramitação no Legislativo, sem força de lei até ser votada e sancionada</expansao>
+      <status>ok</status>
+    </sigla>
+    <sigla chave="DOU">
+      <expansao>Diário Oficial da União</expansao>
+      <url>https://www.in.gov.br/leiturajornal</url>
+      <status>ok</status>
+    </sigla>
+    <sigla chave="ADIs">
+      <expansao>Ações Diretas de Inconstitucionalidade (plural de ADI) — ações pelas quais o STF julga se uma lei ou ato normativo fere a Constituição</expansao>
+      <url>https://portal.stf.jus.br</url>
+      <status>ok</status>
+    </sigla>
+    <sigla chave="NF-e">
+      <expansao>Nota Fiscal eletrônica</expansao>
+      <url>https://www.nfe.fazenda.gov.br</url>
+      <status>ok</status>
+    </sigla>
+    <sigla chave="NFA-e">
+      <expansao>Nota Fiscal Avulsa eletrônica — emitida por quem não tem inscrição estadual própria, como o produtor rural</expansao>
+      <status>ok</status>
+    </sigla>
+    <sigla chave="CT-e">
+      <expansao>Conhecimento de Transporte eletrônico</expansao>
+      <url>https://www.cte.fazenda.gov.br</url>
+      <status>ok</status>
+    </sigla>
+    <sigla chave="MDF-e">
+      <expansao>Manifesto Eletrônico de Documentos Fiscais</expansao>
+      <url>https://www.mdfe.fazenda.gov.br</url>
+      <status>ok</status>
+    </sigla>
+    <sigla chave="GTV">
+      <expansao>Guia de Trânsito Vegetal — documento de rastreabilidade do trânsito de produtos de origem vegetal, equivalente vegetal da GTA (Guia de Trânsito Animal)</expansao>
+      <status>conferir</status>
+    </sigla>
+    <sigla chave="SIM">
+      <expansao>Serviço de Inspeção Municipal — inspeção sanitária de produtos de origem animal e vegetal no âmbito do município (aqui, Macapá)</expansao>
+      <status>ok</status>
+    </sigla>
+    <sigla chave="PDV">
+      <expansao>Ponto De Venda — aqui, o sistema/equipamento de registro de vendas (caixa)</expansao>
+      <status>ok</status>
+    </sigla>
+    <sigla chave="ISO">
+      <expansao>International Organization for Standardization — organização internacional de normalização técnica</expansao>
+      <url>https://www.iso.org</url>
+      <status>ok</status>
+    </sigla>
+    <sigla chave="ABNT">
+      <expansao>Associação Brasileira de Normas Técnicas</expansao>
+      <url>https://www.abnt.org.br</url>
+      <status>ok</status>
+    </sigla>
+    <sigla chave="NBR">
+      <expansao>Norma Brasileira — prefixo das normas técnicas emitidas pela ABNT</expansao>
+      <status>ok</status>
+    </sigla>
+    <sigla chave="Codex">
+      <expansao>Codex Alimentarius — conjunto internacional de normas alimentares mantido pela FAO e pela OMS</expansao>
+      <url>https://www.fao.org/fao-who-codexalimentarius/en/</url>
+      <status>ok</status>
+    </sigla>
+    <sigla chave="FSC">
+      <expansao>Forest Stewardship Council — certificação internacional de manejo florestal responsável</expansao>
+      <url>https://br.fsc.org</url>
+      <status>ok</status>
+    </sigla>
+    <sigla chave="HPLC">
+      <expansao>High Performance Liquid Chromatography (cromatografia líquida de alta eficiência) — técnica de laboratório para separar e quantificar compostos, como as antocianinas do açaí</expansao>
+      <status>ok</status>
+    </sigla>
+    <sigla chave="APPCC">
+      <expansao>Análise de Perigos e Pontos Críticos de Controle — em inglês, HACCP; sistema de gestão da segurança de alimentos</expansao>
+      <status>ok</status>
+    </sigla>
+    <sigla chave="BPF">
+      <expansao>Boas Práticas de Fabricação</expansao>
+      <url>https://www.gov.br/anvisa/pt-br/assuntos/alimentos/boas-praticas</url>
+      <status>conferir</status>
+    </sigla>
+    <sigla chave="POP">
+      <expansao>Procedimento Operacional Padronizado</expansao>
+      <status>ok</status>
+    </sigla>
+    <sigla chave="POPs">
+      <expansao>Procedimentos Operacionais Padronizados (plural de POP)</expansao>
+      <status>ok</status>
+    </sigla>
+    <sigla chave="P&amp;D">
+      <expansao>Pesquisa e Desenvolvimento</expansao>
+      <status>ok</status>
+    </sigla>
+    <sigla chave="PSA">
+      <expansao>Pagamento por Serviços Ambientais</expansao>
+      <status>ok</status>
+    </sigla>
+    <sigla chave="EPI">
+      <expansao>Equipamento de Proteção Individual</expansao>
+      <status>ok</status>
+    </sigla>
+    <sigla chave="EPIs">
+      <expansao>Equipamentos de Proteção Individual (plural de EPI)</expansao>
+      <status>ok</status>
+    </sigla>
+    <sigla chave="ASO">
+      <expansao>Atestado de Saúde Ocupacional</expansao>
+      <status>ok</status>
+    </sigla>
+    <sigla chave="ATER">
+      <expansao>Assistência Técnica e Extensão Rural</expansao>
+      <url>https://www.gov.br/agricultura/pt-br/assuntos/ater</url>
+      <status>conferir</status>
+    </sigla>
+    <sigla chave="PAE">
+      <expansao>Projeto de Assentamento Agroextrativista — modalidade de assentamento do INCRA voltada à atividade extrativista sustentável</expansao>
+      <status>ok</status>
+    </sigla>
+    <sigla chave="RESEX">
+      <expansao>Reserva Extrativista — unidade de conservação de uso sustentável onde vivem e trabalham populações extrativistas</expansao>
+      <url>https://www.gov.br/icmbio/pt-br/assuntos/unidade-de-conservacao/copy_of_unidades-de-conservacao/resex</url>
+      <status>ok</status>
+    </sigla>
+    <sigla chave="RDS">
+      <expansao>Reserva de Desenvolvimento Sustentável — unidade de conservação de uso sustentável, geralmente gerida pelo estado ou município</expansao>
+      <status>ok</status>
+    </sigla>
+    <sigla chave="GPS">
+      <expansao>Global Positioning System — sistema de posicionamento por satélite</expansao>
+      <status>ok</status>
+    </sigla>
+    <sigla chave="SIG">
+      <expansao>Sistema de Informações Geográficas</expansao>
+      <status>ok</status>
+    </sigla>
+    <sigla chave="SVS/MS">
+      <expansao>Secretaria de Vigilância Sanitária do Ministério da Saúde — órgão federal extinto; suas funções de vigilância sanitária foram absorvidas pela Anvisa, criada em 1999</expansao>
+      <url>https://www.gov.br/anvisa/pt-br</url>
+      <status>conferir</status>
+    </sigla>
+    <sigla chave="GM/MS">
+      <expansao>Gabinete do Ministro do Ministério da Saúde — prefixo usado nas portarias assinadas diretamente pelo ministro</expansao>
+      <url>https://www.gov.br/saude/pt-br</url>
+      <status>conferir</status>
+    </sigla>
+    <sigla chave="Embrapa">
+      <expansao>Empresa Brasileira de Pesquisa Agropecuária</expansao>
+      <url>https://www.embrapa.br</url>
+      <status>ok</status>
+    </sigla>
+    <sigla chave="Sebrae">
+      <expansao>Serviço Brasileiro de Apoio às Micro e Pequenas Empresas</expansao>
+      <url>https://sebrae.com.br</url>
+      <status>ok</status>
+    </sigla>
+    <sigla chave="SEBRAE-AP">
+      <expansao>Serviço Brasileiro de Apoio às Micro e Pequenas Empresas — unidade do Amapá</expansao>
+      <url>https://www.ap.sebrae.com.br</url>
+      <status>conferir</status>
+    </sigla>
+    <sigla chave="SENAR">
+      <expansao>Serviço Nacional de Aprendizagem Rural</expansao>
+      <url>https://www.senar.org.br</url>
+      <status>ok</status>
+    </sigla>
+    <sigla chave="SENAI">
+      <expansao>Serviço Nacional de Aprendizagem Industrial</expansao>
+      <url>https://www.senai.br</url>
+      <status>conferir</status>
+    </sigla>
+    <sigla chave="UnB">
+      <expansao>Universidade de Brasília</expansao>
+      <url>https://www.unb.br</url>
+      <status>ok</status>
+    </sigla>
+    <sigla chave="UNIFAP">
+      <expansao>Universidade Federal do Amapá</expansao>
+      <url>https://www.unifap.br</url>
+      <status>ok</status>
+    </sigla>
+    <sigla chave="UEAP">
+      <expansao>Universidade do Estado do Amapá</expansao>
+      <url>https://www.ueap.edu.br</url>
+      <status>conferir</status>
+    </sigla>
+    <sigla chave="IFAP">
+      <expansao>Instituto Federal do Amapá</expansao>
+      <url>https://www.ifap.edu.br</url>
+      <status>ok</status>
+    </sigla>
+    <sigla chave="IEPA">
+      <expansao>Instituto de Pesquisas Científicas e Tecnológicas do Estado do Amapá</expansao>
+      <url>https://www.iepa.ap.gov.br</url>
+      <status>conferir</status>
+    </sigla>
+    <sigla chave="RURAP">
+      <expansao>Instituto de Desenvolvimento Rural do Estado do Amapá — assistência técnica e extensão rural (ATER) no estado</expansao>
+      <url>https://www.rurap.ap.gov.br</url>
+      <status>conferir</status>
+    </sigla>
+    <sigla chave="SEMA">
+      <expansao>Secretaria de Estado do Meio Ambiente (do Amapá, neste documento)</expansao>
+      <url>https://sema.portal.ap.gov.br/coema</url>
+      <status>ok</status>
+    </sigla>
+    <sigla chave="SEMA-AP">
+      <expansao>Secretaria de Estado do Meio Ambiente do Amapá</expansao>
+      <url>https://sema.portal.ap.gov.br/coema</url>
+      <status>ok</status>
+    </sigla>
+    <sigla chave="DIAGRO">
+      <expansao>Agência de Defesa e Inspeção Agropecuária do Amapá</expansao>
+      <url>https://diagro.portal.ap.gov.br/</url>
+      <status>ok</status>
+    </sigla>
+    <sigla chave="DIAGRO-AP">
+      <expansao>Agência de Defesa e Inspeção Agropecuária do Amapá</expansao>
+      <url>https://diagro.portal.ap.gov.br/</url>
+      <status>ok</status>
+    </sigla>
+    <sigla chave="SIE">
+      <expansao>Serviço de Inspeção Estadual — inspeção sanitária estadual de produtos de origem animal e vegetal (aqui, do Amapá)</expansao>
+      <status>conferir</status>
+    </sigla>
+    <sigla chave="SIE-AP">
+      <expansao>Serviço de Inspeção Estadual do Amapá</expansao>
+      <status>conferir</status>
+    </sigla>
+    <sigla chave="SEFAZ">
+      <expansao>Secretaria de Estado da Fazenda (do Amapá, neste documento)</expansao>
+      <url>https://www.sefaz.ap.gov.br</url>
+      <status>conferir</status>
+    </sigla>
+    <sigla chave="PROCON">
+      <expansao>Programa de Proteção e Defesa do Consumidor</expansao>
+      <status>ok</status>
+    </sigla>
+    <sigla chave="PROCON-AP">
+      <expansao>Programa de Proteção e Defesa do Consumidor do Amapá</expansao>
+      <status>conferir</status>
+    </sigla>
+    <sigla chave="LACEN-AP">
+      <expansao>Laboratório Central de Saúde Pública do Amapá</expansao>
+      <status>conferir</status>
+    </sigla>
+    <sigla chave="Alap">
+      <expansao>Assembleia Legislativa do Estado do Amapá</expansao>
+      <url>https://www.al.ap.gov.br</url>
+      <status>conferir</status>
+    </sigla>
+    <sigla chave="CMM">
+      <expansao>Câmara Municipal de Macapá</expansao>
+      <url>https://www.cmm.ap.gov.br</url>
+      <status>conferir</status>
+    </sigla>
+    <sigla chave="ADEPARÁ">
+      <expansao>Agência de Defesa Agropecuária do Estado do Pará</expansao>
+      <url>http://www.adepara.pa.gov.br</url>
+      <status>conferir</status>
+    </sigla>
+    <sigla chave="Alepa">
+      <expansao>Assembleia Legislativa do Estado do Pará</expansao>
+      <url>https://www.alepa.pa.gov.br</url>
+      <status>ok</status>
+    </sigla>
+    <sigla chave="SMVS">
+      <expansao>Secretaria Municipal de Vigilância Sanitária (de Macapá, neste documento)</expansao>
+      <status>conferir</status>
+    </sigla>
+    <sigla chave="Devisa">
+      <expansao>Divisão de Vigilância Sanitária (de Belém, neste documento)</expansao>
+      <status>conferir</status>
+    </sigla>
+    <sigla chave="Sesma">
+      <expansao>Secretaria Municipal de Saúde (de Belém)</expansao>
+      <status>conferir</status>
+    </sigla>
+    <sigla chave="FNO">
+      <expansao>Fundo Constitucional de Financiamento do Norte — linha de crédito rural operada pelo Basa</expansao>
+      <url>https://www.bancoamazonia.com.br</url>
+      <status>conferir</status>
+    </sigla>
+    <sigla chave="Basa">
+      <expansao>Banco da Amazônia S.A.</expansao>
+      <url>https://www.bancoamazonia.com.br</url>
+      <status>ok</status>
+    </sigla>
+  </siglas>
+</documento>
