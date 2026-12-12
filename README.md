@@ -1,4 +1,4 @@
-# Observatório do Açaí — v1.2.0
+# Observatório do Açaí — v1.2.1
 
 Um documento vivo sobre a cadeia produtiva do açaí (*Euterpe oleracea*) no Amapá — do açaizal ao consumidor — e o quadro normativo federal, estadual (Amapá, Pará, Amazonas) e municipal (Macapá e outras capitais) que a regula.
 
