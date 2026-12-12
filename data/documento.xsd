@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
-  Documento Vivo — motor v1.1.0 — documento.xsd
+  Documento Vivo — motor v1.2.1 — documento.xsd
 
   Gramática do documento (Fase 7). Confere TIPOS (textos não vazios, booleanos,
   ids, enumerações) e REFERÊNCIAS entre partes do documento (xs:key/xs:keyref):
