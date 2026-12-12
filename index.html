@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Documento Vivo — motor v1.1.0 — template.html -->
+<!-- Documento Vivo — motor v1.2.0 — template.html -->
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
@@ -347,8 +347,8 @@
       <button type="button" id="edit-toggle" class="btn btn-block"></button>
       <p id="versao" hidden></p>
       <nav id="idiomas" hidden></nav>
-      <input type="file" id="import-file" accept="application/json,.json" hidden>
-      <input type="file" id="proposta-file" accept="application/json,.json" hidden>
+      <input type="file" id="import-file" accept=".xml,application/xml,text/xml,.json,application/json" hidden>
+      <input type="file" id="proposta-file" accept=".xml,application/xml,text/xml,.json,application/json" hidden>
     </div>
   </aside>
 
@@ -407,7 +407,7 @@ const PRINCIPAL = VARIANTE === VARIANTES[0];
 const SEED = VARIANTE.semente;
 const SEED_VERSION = VARIANTE.versao;
 // Nos arquivos exportados e no armazenamento, as traduções levam o idioma
-// (documento.fr.xml, <slug>.fr.json, <slug>:content/main-fr); o principal, não.
+// (documento.fr.xml, <slug>.fr.xml, <slug>:content/main-fr); o principal, não.
 const SUFIXO = PRINCIPAL ? "" : "." + VARIANTE.idioma;
 // true só no build de administração (build.py --admin): oferece Importar e a
 // edição estrutural (painel "Estrutura do documento" e "Estrutura do bloco").
@@ -421,7 +421,7 @@ function cloneSeed() { return JSON.parse(JSON.stringify(SEED)); }
 // motor (INTERFACE_PADRAO no build.py), trocados um a um pelos do documento
 // (meta.interface). Como o slug, vêm sempre da semente, nunca de um arquivo.
 // {nome} no texto é trocado por valores[nome].
-const INTERFACE_PADRAO = {"nomeIdioma": "Português", "idiomas": "Idiomas", "abrirMenu": "Abrir menu", "fechar": "Fechar", "sobre": "Sobre este documento", "versao": "Versão {versao}", "editar": "✎ Editar conteúdo", "concluir": "✓ Concluir edição", "exportarJson": "Exportar dados (JSON)", "restaurar": "Restaurar conteúdo original", "restaurarConfirma": "Restaurar todo o conteúdo para a versão original? Isso substitui as edições atuais.", "desfazer": "↺ Desfazer importação/restauração/adoção", "siteInstitucional": "Site institucional ↗", "adicionarItem": "+ adicionar", "removerItem": "remover item", "removerNorma": "remover norma", "fonte": "fonte", "sistemaContexto": "Sistema de contexto", "itensRelacionados": "Itens relacionados neste projeto", "nenhumItem": "Nenhum item mapeado", "campoEsfera": "Esfera", "campoTitulo": "Título", "campoResumo": "Resumo", "campoFonte": "Fonte (link da norma)", "campoElos": "Elos (ids separados por vírgula)", "campoElosSufixo": "{coluna} (ids separados por vírgula)", "campoNome": "Nome", "campoItem": "Item", "campoPosicao": "{campo} ({lista}, item {n})", "salvando": "Salvando…", "salvo": "Salvo", "salvoLocal": "Salvo neste navegador", "naoSalvou": "Não foi possível salvar", "semSalvamento": "Alterações não são salvas nesta janela", "sincronizado": "Sincronizado com a versão publicada.", "usandoLocais": "Usando as suas alterações locais.", "avisoLocalTitulo": "Você tem alterações locais", "avisoLocalTexto": "O conteúdo salvo neste navegador difere da versão publicada, por edições feitas aqui.", "avisoVersaoTitulo": "Este documento foi atualizado", "avisoVersaoTexto": "A versão publicada mudou desde a última vez que você editou este documento neste navegador. As suas alterações locais são de uma versão anterior.", "avisoOpcoes": "Você pode exportá-las num arquivo (que pode ser enviado à equipe responsável como proposta de mudança) e então passar para a versão publicada, passar direto para a versão publicada, descartando-as, ou continuar com elas.", "sincronizarSemExportar": "Sincronizar sem exportar", "continuarAlteracoes": "Continuar com minhas alterações", "exportarESincronizar": "Exportar minhas alterações e sincronizar"};
+const INTERFACE_PADRAO = {"nomeIdioma": "Português", "idiomas": "Idiomas", "abrirMenu": "Abrir menu", "fechar": "Fechar", "sobre": "Sobre este documento", "versao": "Versão {versao}", "editar": "✎ Editar conteúdo", "concluir": "✓ Concluir edição", "exportarXml": "Exportar dados (XML)", "restaurar": "Restaurar conteúdo original", "restaurarConfirma": "Restaurar todo o conteúdo para a versão original? Isso substitui as edições atuais.", "desfazer": "↺ Desfazer importação/restauração/adoção", "siteInstitucional": "Site institucional ↗", "adicionarItem": "+ adicionar", "removerItem": "remover item", "removerNorma": "remover norma", "fonte": "fonte", "sistemaContexto": "Sistema de contexto", "itensRelacionados": "Itens relacionados neste projeto", "nenhumItem": "Nenhum item mapeado", "campoEsfera": "Esfera", "campoTitulo": "Título", "campoResumo": "Resumo", "campoFonte": "Fonte (link da norma)", "campoElos": "Elos (ids separados por vírgula)", "campoElosSufixo": "{coluna} (ids separados por vírgula)", "campoNome": "Nome", "campoItem": "Item", "campoPosicao": "{campo} ({lista}, item {n})", "salvando": "Salvando…", "salvo": "Salvo", "salvoLocal": "Salvo neste navegador", "naoSalvou": "Não foi possível salvar", "semSalvamento": "Alterações não são salvas nesta janela", "sincronizado": "Sincronizado com a versão publicada.", "usandoLocais": "Usando as suas alterações locais.", "avisoLocalTitulo": "Você tem alterações locais", "avisoLocalTexto": "O conteúdo salvo neste navegador difere da versão publicada, por edições feitas aqui.", "avisoVersaoTitulo": "Este documento foi atualizado", "avisoVersaoTexto": "A versão publicada mudou desde a última vez que você editou este documento neste navegador. As suas alterações locais são de uma versão anterior.", "avisoOpcoes": "Você pode exportá-las num arquivo (que pode ser enviado à equipe responsável como proposta de mudança) e então passar para a versão publicada, passar direto para a versão publicada, descartando-as, ou continuar com elas.", "sincronizarSemExportar": "Sincronizar sem exportar", "continuarAlteracoes": "Continuar com minhas alterações", "exportarESincronizar": "Exportar minhas alterações e sincronizar"};
 const IDIOMA = SEED.meta.idioma || document.documentElement.lang;
 function ui(chave, valores) {
   const s = (SEED.meta.interface && SEED.meta.interface[chave]) || INTERFACE_PADRAO[chave];
@@ -1594,17 +1594,20 @@ function updateEditControls() {
   if (ADMIN) extra.appendChild(el("span", { class: "sis-tag", id: "admin-tag" }, "Administração"));
   if (editing) {
     if (ADMIN) extra.appendChild(el("button", { class: "link-btn", type: "button", id: "estrutura-btn" }, "Estrutura do documento"));
-    extra.appendChild(el("button", { class: "link-btn", type: "button", id: "export-btn" }, ui("exportarJson")));
+    if (!ADMIN) extra.appendChild(el("button", { class: "link-btn", type: "button", id: "export-btn" }, ui("exportarXml")));
     if (ADMIN) extra.appendChild(el("button", { class: "link-btn", type: "button", id: "xml-btn" }, "Exportar documento.xml"));
     if (ADMIN) extra.appendChild(el("button", { class: "link-btn", type: "button", id: "template-btn" }, "Exportar template (estrutura)"));
-    if (ADMIN) extra.appendChild(el("button", { class: "link-btn", type: "button", id: "proposta-btn" }, "Comparar proposta (JSON)"));
-    if (ADMIN) extra.appendChild(el("button", { class: "link-btn", type: "button", id: "import-btn" }, "Importar dados (JSON)"));
+    if (ADMIN) extra.appendChild(el("button", { class: "link-btn", type: "button", id: "proposta-btn" }, "Comparar proposta (XML ou JSON)"));
+    if (ADMIN) extra.appendChild(el("button", { class: "link-btn", type: "button", id: "import-btn" }, "Importar dados (XML ou JSON)"));
     extra.appendChild(el("button", { class: "link-btn", type: "button", id: "reset-btn" }, ui("restaurar")));
     if (undoSnapshot) extra.appendChild(el("button", { class: "link-btn", type: "button", id: "undo-btn" }, ui("desfazer")));
   }
 }
 function setStatus(text) { const s = document.getElementById("save-status"); if (s) s.textContent = text; }
-function doExport() { return baixar(SEED.meta.slug + SUFIXO + ".json", JSON.stringify(state, null, 2), "application/json"); } // slug da semente (ver LOCAL_KEY)
+// O visitante exporta o documento inteiro, com as suas alterações, no mesmo
+// formato de documento.xml (é isso que a equipe compara e adota). Slug da
+// semente (ver LOCAL_KEY).
+function doExport() { return baixar(SEED.meta.slug + SUFIXO + ".xml", paraXml(state), "application/xml"); }
 async function baixar(filename, texto, tipo) {
   if (downloadsCap) {
     try {
@@ -1622,10 +1625,11 @@ async function baixar(filename, texto, tipo) {
     setTimeout(() => URL.revokeObjectURL(url), 1500);
   } catch (err) { /* nada a fazer */ }
 }
-/* ---------- exportar em XML (só administração) ----------
-   paraXml() escreve o estado exatamente como json_para_xml() do build.py: as
-   tabelas de conversão (listas, booleanos, mapas e a ordem das seções) vêm do
-   próprio build (XML_TABELAS), então não há regra duplicada. */
+/* ---------- XML: escrever (paraXml) e ler (deXml) ----------
+   paraXml() escreve o estado exatamente como json_para_xml() do build.py, e
+   deXml() lê como xml_para_json(): as tabelas de conversão (listas, booleanos,
+   mapas e a ordem das seções) vêm do próprio build (XML_TABELAS), então não há
+   regra duplicada. */
 function paraXml(doc) {
   const T = XML_TABELAS, linhas = ['<?xml version="1.0" encoding="UTF-8"?>', "<documento>"];
   const esc = t => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -1649,6 +1653,55 @@ function paraXml(doc) {
   T.dominios.forEach(d => put(d, doc[d], d, 1));
   linhas.push("</documento>");
   return linhas.join("\n") + "\n";
+}
+// Texto XML -> objeto do documento, ou erro (Error com a mensagem). Espelho de
+// xml_para_json() do build.py, regra por regra. Chaves (nomes de elemento e
+// atributos de mapa) entram como propriedades próprias (defineProperty), como no
+// JSON.parse: um <__proto__> ou chave="__proto__" vira só um nome, nunca troca
+// o protótipo do objeto. O resultado passa depois pelo mesmo portão do JSON
+// (validShape e a montagem campo a campo de lerEstadoDeArquivo).
+function deXml(texto) {
+  const T = XML_TABELAS;
+  const dom = new DOMParser().parseFromString(texto, "application/xml");
+  if (dom.getElementsByTagName("parsererror").length) throw new Error("XML malformado");
+  const tem = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
+  const filho = (c, k) => (c.endsWith("[]") ? c.slice(0, -2) : c) + "." + k;
+  const pos = (o, k, v) => Object.defineProperty(o, k, { value: v, enumerable: true, writable: true, configurable: true });
+  function get(e, caminho) {
+    const fs = [...e.children];
+    if (tem(T.mapas, caminho)) {
+      const [item, a] = T.mapas[caminho], out = {};
+      for (const f of fs) {
+        if (f.tagName !== item || !f.hasAttribute(a)) throw new Error(`em ${caminho}, esperado <${item} ${a}="…">, achado <${f.tagName}>`);
+        pos(out, f.getAttribute(a), get(f, caminho + "." + item));
+      }
+      return out;
+    }
+    if (tem(T.listas, caminho)) {
+      const item = T.listas[caminho];
+      for (const f of fs) if (f.tagName !== item) throw new Error(`em ${caminho}, esperado <${item}>, achado <${f.tagName}>`);
+      return fs.map(f => get(f, caminho + "[]"));
+    }
+    if (T.bools.includes(caminho)) {
+      if (e.textContent !== "true" && e.textContent !== "false") throw new Error(`${caminho} deve ser true ou false`);
+      return e.textContent === "true";
+    }
+    if (fs.length) {
+      const out = {};
+      for (const f of fs) {
+        if (tem(out, f.tagName)) throw new Error(`<${f.tagName}> repetido em ${caminho}`);
+        pos(out, f.tagName, get(f, filho(caminho, f.tagName)));
+      }
+      return out;
+    }
+    return e.textContent;
+  }
+  const raiz = dom.documentElement;
+  if (raiz.tagName !== "documento" || [...raiz.children].map(f => f.tagName).join() !== T.dominios.join())
+    throw new Error("a raiz deve ser <documento> com " + T.dominios.map(d => `<${d}>`).join(", ") + ", nesta ordem");
+  const doc = {};
+  for (const f of raiz.children) pos(doc, f.tagName, get(f, f.tagName));
+  return doc;
 }
 // Template: a estrutura do documento sem o conteúdo — identidade, raias, anéis,
 // telas, vocabulário e siglas; um bloco vazio por grupo (para as raias terem o que
@@ -1884,12 +1937,20 @@ function validShape(obj) {
   }
   return true;
 }
-// Lê um JSON exportado e devolve { parsed, estado } — o estado que ele
-// representa — ou alerta e devolve null. Usada por Importar e por Comparar proposta.
+// Lê um arquivo exportado — XML (o formato de documento.xml, desde o motor
+// v1.2.0) ou JSON (exportações anteriores) — e devolve { parsed, estado }, o
+// estado que ele representa, ou alerta e devolve null. O formato sai do conteúdo
+// (um XML começa com "<"), não do nome do arquivo. Usada por Importar e por
+// Comparar proposta.
 async function lerEstadoDeArquivo(file) {
   let parsed;
-  try { parsed = JSON.parse(await file.text()); }
-  catch (err) { alert("Não foi possível ler este arquivo. Confira se é um JSON exportado por \"" + SEED.meta.titulo + "\"."); return null; }
+  const texto = await file.text();
+  const xml = texto.replace(/^\uFEFF/, "").trimStart().startsWith("<");
+  try { parsed = xml ? deXml(texto) : JSON.parse(texto); }
+  catch (err) {
+    alert("Não foi possível ler este arquivo. Confira se é um XML (ou JSON) exportado por \"" + SEED.meta.titulo + "\"." + (xml ? "\n\nXML: " + err.message : ""));
+    return null;
+  }
   if (!validShape(parsed)) { alert("Este arquivo não tem o formato esperado, ou algum item dentro dele (bloco, norma, sigla...) está incompleto."); return null; }
   // de outro idioma (sem meta.idioma: um arquivo do principal, de antes dos idiomas)
   const idiomaArq = (parsed.meta && typeof parsed.meta.idioma === "string") ? parsed.meta.idioma : VARIANTES[0].idioma;
@@ -2129,7 +2190,14 @@ function avisarConteudoDiferente({ salvo, local, mesmaVersao }, depois) {
     depois();
   } });
   botoes.push({ id: "exportar", rotulo: ui("exportarESincronizar"), primario: true,
-    acao: async () => { await baixar(SEED.meta.slug + "-alteracoes-locais" + SUFIXO + ".json", JSON.stringify(salvo, null, 2), "application/json"); sincronizar(); } });
+    // Em XML, como documento completo (a cópia local completada com a semente,
+    // como seria aberta). Se ela não for mais um documento válido, sai como
+    // estava salva, em JSON: o que importa aqui é não perder nada.
+    acao: async () => {
+      if (local) await baixar(SEED.meta.slug + "-alteracoes-locais" + SUFIXO + ".xml", paraXml(local), "application/xml");
+      else await baixar(SEED.meta.slug + "-alteracoes-locais" + SUFIXO + ".json", JSON.stringify(salvo, null, 2), "application/json");
+      sincronizar();
+    } });
   abrirModal({
     titulo: mesmaVersao ? ui("avisoLocalTitulo") : ui("avisoVersaoTitulo"),
     paragrafos: [

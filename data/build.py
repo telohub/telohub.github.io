@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Documento Vivo — motor v1.1.0 — build.py
+"""Documento Vivo — motor v1.2.0 — build.py
 
 Motor dos documentos vivos: monta uma página HTML autocontida a partir de
 template.html + um documento.xml (validado contra documento.xsd com xmllint).
@@ -65,7 +65,7 @@ INTERFACE_PADRAO = {
     "versao": "Versão {versao}",
     "editar": "✎ Editar conteúdo",
     "concluir": "✓ Concluir edição",
-    "exportarJson": "Exportar dados (JSON)",
+    "exportarXml": "Exportar dados (XML)",
     "restaurar": "Restaurar conteúdo original",
     "restaurarConfirma": "Restaurar todo o conteúdo para a versão original? Isso substitui as edições atuais.",
     "desfazer": "↺ Desfazer importação/restauração/adoção",
@@ -103,6 +103,9 @@ INTERFACE_PADRAO = {
     "exportarESincronizar": "Exportar minhas alterações e sincronizar",
 }
 RE_MARCADOR = re.compile(r"\{(\w+)\}")
+# Chaves que já existiram e foram trocadas: um documento que ainda as traga
+# continua passando no build (com um aviso), mas o texto delas não é usado.
+INTERFACE_OBSOLETAS = {"exportarJson": "exportarXml"}  # motor v1.2.0: o visitante exporta XML
 
 
 def _txt(v):
@@ -300,7 +303,9 @@ def validate_interface(itf):
         return ["meta.interface: deve ser um mapa chave -> texto"]
     errors = []
     for k, v in itf.items():
-        if k not in INTERFACE_PADRAO:
+        if k in INTERFACE_OBSOLETAS:
+            print(f"aviso: meta.interface.{k} está obsoleta e é ignorada; use {INTERFACE_OBSOLETAS[k]}", file=sys.stderr)
+        elif k not in INTERFACE_PADRAO:
             errors.append(f"meta.interface: chave desconhecida {k!r} (as válidas estão em INTERFACE_PADRAO, no build.py)")
         elif not _txt(v):
             errors.append(f"meta.interface.{k}: texto vazio")
